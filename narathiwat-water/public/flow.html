@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นราสู้ภัยน้ำ | แผนผังการไหล</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>
+  :root { --ico: url(data:image/png;base64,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); --ink: #10212e; --muted: #51636f; --navy: #061845; --navy2: #2a3a6e; --paper: #eef1f7; --line: #e4e8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: "Noto Sans Thai", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+  .ico { display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+  .ico.logo { width: 40px; height: 40px; margin-right: 24px; flex: none; color: #fff; }
+  .av .ico { width: 28px; height: 28px; color: var(--navy); }
+
+  .hero { background: var(--navy); color: #fff; padding: 0 0 90px; border-radius: 0 0 28px 28px; }
+  .nav { display: flex; align-items: center; gap: 8px; height: 76px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .nav a { color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 12px; font-size: 16px; }
+  .nav a:hover { background: rgba(255,255,255,.08); } .nav a.on { background: var(--navy2); }
+  .who { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .wt { text-align: right; } .wt b { display: block; font-size: 15px; font-weight: 600; } .wt span { font-size: 12px; opacity: .75; }
+  .av { width: 44px; height: 44px; border-radius: 50%; background: #dfe7ff; display: grid; place-items: center; }
+  h1 { margin: 0; padding-top: 30px; font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
+  #status { margin-top: 10px; font-size: 13px; min-height: 18px; opacity: .88; }
+  #status.err { color: #ffb4b4; }
+
+  main { display: flex; flex-wrap: wrap; gap: 18px; width: 100%; max-width: 1280px; margin: -64px auto 40px; padding: 0 32px; position: relative; align-items: flex-start; }
+  .stage { flex: 1 1 520px; min-width: 0; background: #fff; border-radius: 16px; padding: 10px; box-shadow: 0 4px 16px rgba(6,24,69,.12); position: relative; }
+  .stage svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
+  .play { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .play:hover { background: var(--navy2); }
+  aside { flex: 0 1 360px; min-width: 280px; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(6,24,69,.12); display: flex; flex-direction: column; gap: 12px; }
+  aside h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .dir { margin: 0; font-size: 13px; color: var(--muted); }
+  .card { background: #f7f8fc; border-radius: 14px; padding: 14px 16px; border-left: 8px solid var(--c, #9e9e9e); }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pill { padding: 2px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .sub { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .grid b { display: block; font-size: 19px; font-weight: 600; } .grid span { font-size: 11px; color: var(--muted); }
+  .trend { margin-top: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .spark { width: 120px; height: 30px; flex: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  @media (max-width: 980px) {
+    .hero { padding: 0 0 90px; } .wrap { padding: 0 16px; } .who { display: none; }
+    main { margin: -64px auto 24px; padding: 0 12px; }
+  }
+
+  .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .foot { margin-top: auto; background: #061845; color: #cfd8f2; padding: 40px 0 24px; font-size: 14px; line-height: 1.6; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
+  .foot b { display: block; color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .foot p { margin: 0; } .foot a { display: block; color: #cfd8f2; text-decoration: none; padding: 2px 0; } .foot a:hover { color: #fff; text-decoration: underline; }
+  .copy { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); font-size: 12px; opacity: .8; }
+  .cwrap { margin-top: 10px; } .ctitle { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .chart { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .alert { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: min(340px, calc(100vw - 40px)); background: #fff; border-left: 8px solid #e65100; border-radius: 16px; padding: 14px 16px; box-shadow: 0 8px 28px rgba(0,0,0,.3); font-size: 13.5px; }
+  .alert[hidden] { display: none; } .alert.over { border-left-color: #8b0000; }
+  .ahead { display: flex; align-items: flex-start; gap: 8px; } .ahead b { flex: 1; font-size: 15px; color: #b23c00; } .alert.over .ahead b { color: #8b0000; }
+  .ahead button { border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--muted); }
+  .alert ul { margin: 8px 0 6px; padding-left: 18px; } .alert p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .stagebar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 6px 6px 12px; }
+  .stagebar .legend { flex: 1 1 280px; font-size: 13px; color: var(--ink); }
+  .bell { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .bell:hover { background: #f4f6fd; } .bell.on { border-color: #e65100; color: #b23c00; }
+  .bell .n { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c62828; color: #fff; font-size: 12px; display: grid; place-items: center; }
+  .bell .n[hidden] { display: none; }
+  .aic { color: #e65100; flex: none; } .alert.over .aic { color: #8b0000; } .alert.ok .aic { color: #2e9e44; }
+  .alert.ok { border-left-color: #2e9e44; } .alert.ok .ahead b { color: #1b7a34; }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <nav class="nav" aria-label="เมนูหลัก">
+    <span class="ico logo" aria-hidden="true"></span>
+    <a href="index.html">ระดับน้ำ</a>
+    <a href="#" class="on" aria-current="page">แผนผังการไหล</a>
+    <a href="naraweather.html">สถานีเรดาร์ (ทดลอง)</a>
+    <div class="who"><div class="wt"><b>นราสู้ภัยน้ำ</b><span>ข้อมูลจาก ThaiWater</span></div><div class="av"><span class="ico" aria-hidden="true"></span></div></div>
+  </nav>
+  <h1>แผนผังการไหลของน้ำ ลุ่มน้ำโก-ลก</h1>
+  <div id="status" role="status">กำลังโหลดข้อมูล...</div>
+</div></header>
+<main>
+  <section class="stage" aria-label="แผนผังการไหลของน้ำพร้อมสถานีวัดน้ำ">
+    <div class="stagebar">
+      <button class="play" id="play" aria-pressed="false" aria-label="เริ่มการไหล"></button>
+      <div class="legend" id="legend" aria-label="คำอธิบายสี"></div>
+      <button class="bell" id="bell" aria-label="ดูการแจ้งเตือน"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg>แจ้งเตือน<span class="n" id="bellN" hidden></span></button>
+    </div>
+    <svg id="svg" viewBox="110 30 1420 1710" role="img" aria-label="แผนผังการไหลของน้ำ จาก X.274 ไป X.119A และ X.119">
+      <path id="river" d="M213 1657V1150L1448 548V65" fill="none" stroke="#30364a" stroke-width="22" stroke-linejoin="miter"/>
+      <g id="arrows"></g>
+      <g id="stn"></g>
+    </svg>
+  </section>
+  <aside>
+    <h2>สถานีวัดน้ำ 3 จุด</h2>
+    <p class="dir">เรียงตามทิศทางไหลในแผนผัง: X.274 → X.119A → X.119</p>
+    <div id="cards"></div>
+  </aside>
+</main>
+<div class="alert" id="alert" role="alert" hidden>
+  <div class="ahead"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="aic"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg><b id="alertTitle"></b><button id="alertClose" aria-label="ปิดการแจ้งเตือน">×</button></div>
+  <ul id="alertList"></ul>
+  <p id="alertNote"></p>
+</div>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><b>นราสู้ภัยน้ำ</b><p>ระบบติดตามระดับน้ำ จังหวัดนราธิวาส</p></div>
+    <div><b>แหล่งข้อมูล</b><p>ข้อมูลระดับน้ำจาก ThaiWater<br>อัปเดตอัตโนมัติทุก 60 นาที</p></div>
+    <div><b>เมนู</b><a href="index.html">ระดับน้ำ</a><a href="flow.html">แผนผังการไหล</a><a href="naraweather.html">สถานีเรดาร์ (ทดลอง)</a></div>
+    <div><b>ติดต่อ / หมายเหตุ</b><p>(ใส่ข้อมูลติดต่อหรือหมายเหตุของหน่วยงานที่นี่)</p></div>
+  </div>
+  <div class="wrap copy">© 2026 นราสู้ภัยน้ำ | ข้อมูลนี้ใช้เพื่อติดตามสถานการณ์เบื้องต้น</div>
+</footer>
+<script>
+/* ===== ตั้งค่า: ตำแหน่งสถานีบนเส้นแม่น้ำ (x, y ใน viewBox) และตำแหน่งป้ายชื่อ ===== */
+const STATIONS = [
+  { code: "X.274",  name: "บ้านบูเก๊ะตา",      x: 213,  y: 1657, lx: 62, ly: 16,  anchor: "start" },
+  { code: "X.119A", name: "บริเวณสะพานลันตู", x: 541,  y: 990,  lx: 0,  ly: 112, anchor: "middle" },
+  { code: "X.119",  name: "บ้านมูโน๊ะ",        x: 1044, y: 740,  lx: 0,  ly: 112, anchor: "middle" }
+];
+const ARROW_SPEED = 0.06;   // หน่วย viewBox ต่อมิลลิวินาที (ตั้งเป็น 0 ถ้าไม่ต้องการให้ลูกศรเคลื่อนที่)
+const params = new URLSearchParams(location.search);
+const API = params.get("api") || "/api/data";
+const REFRESH_MS = 5 * 60 * 1000;
+
+/* ===== สีและเกณฑ์ (เหมือน index.html: % = ระดับน้ำ ÷ ระดับตลิ่ง × 100) ===== */
+const PALETTE = ["#8b0000", "#f57c00", "#fbc02d", "#2e9e44", "#4fc3f7", "#0d2a8a"], NA = "#9e9e9e";
+const LEVELS = ["น้อยวิกฤต", "น้อย", "ปกติ", "ปกติ", "มาก", "ล้นตลิ่ง"];
+const H = 3600000, TZ = 7 * H;
+let BINS = [10, 30, 50, 70, 100];
+const colorOf = L => PALETTE[BINS.length - L];
+const inkOn = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150 ? "#111" : "#fff"; };
+function classify(s) {
+  const v = s && s.latest ? s.latest.v : null, b = s && s.bank;
+  if (!(b > 0 && v !== null)) return { idx: -1, color: NA, label: "ไม่มีข้อมูลตลิ่ง", pct: null, fb: null };
+  const pct = v / b * 100; let L = BINS.findIndex(x => pct <= x); if (L < 0) L = BINS.length;
+  return { idx: L, color: colorOf(L), label: LEVELS[L], pct, fb: b - v };
+}
+
+/* ===== ตัวช่วยสร้าง DOM ===== */
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const S = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const E = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const pad = n => String(n).padStart(2, "0");
+const fmt = t => { const d = new Date(t + TZ); return pad(d.getUTCDate()) + "/" + pad(d.getUTCMonth() + 1) + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
+const num = (v, d = 2) => (v === null || v === undefined || !isFinite(v) ? "–" : Number(v).toFixed(d));
+
+/* ===== ข้อมูลตัวอย่าง (ใช้เมื่อเชื่อม API ไม่ได้ หรือเปิดด้วย ?demo) ===== */
+function demoData() {
+  const now = Date.now(), base = { "X.274": [21.2, 23.5], "X.119A": [7.6, 9.3], "X.119": [5.3, 7.0] };
+  const stations = Object.entries(base).map(([code, [lv, bank]], i) => {
+    const history = []; for (let k = 71; k >= 0; k--) history.push({ t: now - k * H, v: lv + 0.5 * Math.sin((72 - k) / 9 + i) + (72 - k) * 0.004 });
+    return { key: code, code, name: code, bank, latest: history[history.length - 1], history };
+  });
+  return { serverTime: now, capacityBins: BINS, status: { lastOk: now, pollMinutes: 60 }, stations };
+}
+
+/* ===== วาด ===== */
+let data = null, demo = false;
+/* ===== ระดับตลิ่ง (ม.รทก.) ชุดเดียวกับหน้าหลัก: ค่า bank จาก /api/data คือ "ต่ำกว่าตลิ่ง" จึงใช้ตารางนี้ทับ ===== */
+const BANK_TABLE = { "X.119": 7.0, "X.119A": 9.3, "X.73": 14.9, "X.73A": 26.8, "X.274": 23.5, "X.184": 31.4, "SAY002": 35.03, "SKN003": 24.02, "SKN002": 114.1, "SKN001": 95.05, "X.199": 22.3, "TBV029": 72.66 };
+const BANK_BY_NAME = { "บ้านมูโน๊ะ": 7.0, "บริเวณสะพานลันตู": 9.3, "บ้านบูเก๊ะตา": 23.5 };
+const normName = s => String(s || "").replace(/^สถานี/, "").replace(/\s+/g, "").trim();
+function applyBank(s) { let b = BANK_TABLE[s.code]; if (b === undefined) b = BANK_BY_NAME[normName(s.name)]; if (b !== undefined) s.bank = b; }
+
+function find(code) { return data.stations.find(s => s.code === code || s.key === code) || null; }
+
+const PATH = $("river"), TOT = PATH.getTotalLength(), N = Math.round(TOT / 103), GAP = TOT / N;
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let phase = 0, last = 0, arrows = [], stnS = [];
+function arcOf(pt) {   // ตำแหน่งของสถานีตามความยาวเส้น
+  let best = 0, bd = Infinity;
+  for (let t = 0; t <= TOT; t += 2) { const p = PATH.getPointAtLength(t), d = (p.x - pt.x) ** 2 + (p.y - pt.y) ** 2; if (d < bd) { bd = d; best = t; } }
+  return best;
+}
+function initArrows() {
+  const g = $("arrows");
+  for (let i = 0; i < N; i++) { const a = S("polygon", { points: "26,0 -22,-27 -22,27", stroke: "#000", "stroke-width": 3.5, "stroke-linejoin": "round", fill: "#fff" }); g.append(a); arrows.push(a); }
+  stnS = STATIONS.map(arcOf);
+}
+function place() {   // วางลูกศรตามเส้น หมุนตามทิศเส้น และลงสีตามสถานีที่ใกล้ที่สุด
+  arrows.forEach((a, i) => {
+    const t = (i * GAP + phase) % TOT, p = PATH.getPointAtLength(t), p0 = PATH.getPointAtLength(Math.max(t - 3, 0)), p1 = PATH.getPointAtLength(Math.min(t + 3, TOT));
+    let k = 0; stnS.forEach((v, j) => { if (Math.abs(t - v) < Math.abs(t - stnS[k])) k = j; });
+    a.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI).toFixed(1) + ")");
+    a.setAttribute("fill", STATIONS[k].col || NA);
+  });
+}
+const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/></svg>';
+let playing = false, raf = 0;
+function tick(now) { if (!playing) return; phase += Math.min(now - (last || now), 100) * ARROW_SPEED; last = now; place(); raf = requestAnimationFrame(tick); }
+function setPlay(on) {
+  playing = on; last = 0; cancelAnimationFrame(raf);
+  const b = $("play"); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "หยุดการไหล" : "เริ่มการไหล"); b.title = b.getAttribute("aria-label"); b.innerHTML = on ? PAUSE : PLAY;
+  if (on) raf = requestAnimationFrame(tick);
+}
+
+function drawMap() {
+  const g = $("stn"); g.replaceChildren();
+  STATIONS.forEach(cfg => {
+    const s = find(cfg.code), c = classify(s); cfg.col = c.color;
+    g.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 42, fill: c.color, stroke: "#000", "stroke-width": 6 }));
+    const f = { x: cfg.x + cfg.lx, "text-anchor": cfg.anchor, "font-family": "Noto Sans Thai, system-ui, sans-serif" };
+    g.append(S("text", { ...f, y: cfg.y + cfg.ly, "font-size": 50, "font-weight": 700, fill: "#000" }, cfg.code));
+    g.append(S("text", { ...f, y: cfg.y + cfg.ly + 46, "font-size": 36, fill: "#51636f" }, s && s.latest ? num(s.latest.v) + " ม." : "ไม่มีข้อมูล"));
+  });
+  place();
+}
+
+const ALERT_PCT = 90;   // เกินกี่ % ของระดับตลิ่งจึงแจ้งเตือนอพยพ
+function chart(s, c) {
+  const svg = S("svg", { class: "chart", viewBox: "0 0 320 130", role: "img", "aria-label": "กราฟระดับน้ำย้อนหลัง" });
+  const h = (s && s.history || []).filter(p => isFinite(p.v));
+  if (h.length < 2) { svg.append(S("text", { x: 160, y: 68, "text-anchor": "middle", "font-size": 12, fill: "#51636f" }, "ยังมีข้อมูลย้อนหลังไม่พอสำหรับกราฟ")); return svg; }
+  const L = 38, R = 8, T = 10, B = 24, W = 320 - L - R, HH = 130 - T - B, b = s.bank > 0 ? s.bank : null;
+  let lo = Math.min(...h.map(p => p.v)), hi = Math.max(...h.map(p => p.v));
+  if (b !== null) { lo = Math.min(lo, b * ALERT_PCT / 100); hi = Math.max(hi, b); }
+  const pad = (hi - lo) * 0.08 || 0.1; lo -= pad; hi += pad;
+  const t0 = h[0].t, t1 = h[h.length - 1].t, X = t => L + (t - t0) / ((t1 - t0) || 1) * W, Y = v => T + (hi - v) / (hi - lo) * HH;
+  const tx = (x, y, anc, txt, fill) => svg.append(S("text", { x, y, "text-anchor": anc, "font-size": 9.5, fill: fill || "#51636f" }, txt));
+  svg.append(S("path", { d: "M" + L + " " + T + "V" + (T + HH) + "H" + (L + W), fill: "none", stroke: "#c5cbd8" }));
+  const ref = (v, col, lab, dy) => { svg.append(S("line", { x1: L, x2: L + W, y1: Y(v), y2: Y(v), stroke: col, "stroke-width": 1.2, "stroke-dasharray": "5 4" })); tx(L + W - 2, Y(v) + dy, "end", lab, col); };
+  if (b !== null) { ref(b, "#c62828", "ตลิ่ง " + b.toFixed(2), -3); ref(b * ALERT_PCT / 100, "#e65100", ALERT_PCT + "%", 11); }
+  svg.append(S("polyline", { points: h.map(p => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" "), fill: "none", stroke: "#1b3a9a", "stroke-width": 2.5, "stroke-linejoin": "round" }));
+  svg.append(S("circle", { cx: X(t1), cy: Y(h[h.length - 1].v), r: 5, fill: c.color, stroke: "#000", "stroke-width": 1.5 }));
+  tx(L - 4, T + 8, "end", hi.toFixed(1)); tx(L - 4, T + HH, "end", lo.toFixed(1));
+  tx(L, 126, "start", fmt(t0)); tx(L + W, 126, "end", fmt(t1));
+  return svg;
+}
+
+function drawCards() {
+  const box = $("cards"); box.replaceChildren(); box.style.cssText = "display:flex;flex-direction:column;gap:12px";
+  STATIONS.forEach(cfg => {
+    const s = find(cfg.code), c = classify(s), a = s && s.latest;
+    const card = E("div", "card"); card.style.setProperty("--c", c.color);
+    const pill = E("span", "pill", c.label); pill.style.background = c.color; pill.style.color = inkOn(c.color);
+    const h3 = E("h3"); h3.append(E("span", null, (s && s.name) || cfg.name), pill);
+    const grid = E("div", "grid");
+    [[num(a && a.v), "ระดับน้ำ (ม.รทก.)"], [num(s && s.bank), "ตลิ่ง (ม.รทก.)"], [c.pct === null ? "–" : c.pct.toFixed(1) + "%", "น้ำ ÷ ตลิ่ง"]]
+      .forEach(([v, l]) => { const d = E("div"); d.append(E("b", null, v), E("span", null, l)); grid.append(d); });
+    const cw = E("div", "cwrap"); cw.append(E("div", "ctitle", "ระดับน้ำย้อนหลัง (ม.รทก.)"), chart(s, c));
+    card.append(h3, E("div", "sub", cfg.code + " | ต่ำกว่าตลิ่ง " + num(c.fb) + " ม. | วัดเมื่อ " + (a ? fmt(a.t) + " น." : "–")), grid, cw);
+    box.append(card);
+  });
+  const lg = $("legend"); lg.replaceChildren();
+  for (let L = BINS.length; L >= 0; L--) { const sp = E("span"); const d = E("span", "dot"); d.style.background = colorOf(L); sp.append(d, LEVELS[L]); lg.append(sp); }
+}
+
+let dismissed = "", manual = false;
+function alertState() {
+  const all = STATIONS.map(cfg => { const s = find(cfg.code); return { cfg, s, c: classify(s) }; });
+  return { all, hot: all.filter(x => x.c.pct !== null && x.c.pct > ALERT_PCT) };
+}
+function drawAlert() {   // bubble มุมขวาล่าง: ขึ้นเองเมื่อน้ำเกิน ALERT_PCT% หรือกดปุ่ม "แจ้งเตือน" เพื่อเช็กเอง
+  const { all, hot } = alertState(), box = $("alert"), key = hot.map(x => x.cfg.code).join(",");
+  $("bellN").textContent = hot.length; $("bellN").hidden = !hot.length; $("bell").classList.toggle("on", hot.length > 0);
+  if (!hot.length) dismissed = "";
+  const show = manual || (hot.length && key !== dismissed);
+  box.hidden = !show; if (!show) return;
+  const over = hot.some(x => x.c.pct > 100), rows = hot.length ? hot : all.filter(x => x.c.pct !== null);
+  box.className = "alert" + (over ? " over" : hot.length ? "" : " ok");
+  $("alertTitle").textContent = hot.length ? (over ? "น้ำล้นตลิ่ง" : "ระดับน้ำสูงเกิน " + ALERT_PCT + "% ของตลิ่ง") + " — เตรียมพร้อมอพยพ" : "ยังไม่มีการแจ้งเตือน";
+  $("alertList").replaceChildren(...rows.map(x => E("li", null, x.s.name + " (" + x.cfg.code + "): " + x.c.pct.toFixed(1) + "% | " + num(x.s.latest.v) + " ม.รทก.")));
+  $("alertNote").textContent = hot.length ? "โปรดติดตามประกาศจากเจ้าหน้าที่ และเตรียมของใช้จำเป็นกับเส้นทางอพยพให้พร้อม" : "ไม่มีสถานีใดเกิน " + ALERT_PCT + "% ของระดับตลิ่ง (รายการด้านบนคือระดับปัจจุบัน)";
+}
+function hideAlert() { manual = false; dismissed = alertState().hot.map(x => x.cfg.code).join(","); drawAlert(); }
+$("alertClose").addEventListener("click", hideAlert);
+$("bell").addEventListener("click", () => { if (!data) return; if ($("alert").hidden) { manual = true; drawAlert(); } else hideAlert(); });
+
+function render(d) {
+  data = d; d.stations.forEach(applyBank); if (Array.isArray(d.capacityBins) && d.capacityBins.length === 5) BINS = d.capacityBins;
+  drawMap(); drawCards(); drawAlert();
+  const st = d.status || {}, miss = STATIONS.filter(c => !find(c.code)).map(c => c.code);
+  let msg = demo ? "แสดงข้อมูลตัวอย่าง (เชื่อมต่อ " + API + " ไม่ได้)" : st.lastOk ? "ข้อมูลจาก ThaiWater ล่าสุด " + fmt(st.lastOk) + " น." : "ระบบยังไม่เคยดึงข้อมูลสำเร็จ";
+  if (miss.length) msg += " | ไม่พบสถานี: " + miss.join(", ");
+  const s = $("status"); s.textContent = msg; s.className = demo || miss.length || st.error ? "err" : "";
+}
+
+async function refresh() {
+  if (params.has("demo")) { demo = true; return render(demoData()); }
+  try {
+    const res = await fetch(API + (API.includes("?") ? "&" : "?") + "hours=72", { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    if (!Array.isArray(d.stations)) throw new Error("รูปแบบข้อมูลไม่ถูกต้อง");
+    demo = false; render(d);
+  } catch (e) { demo = true; render(demoData()); }
+}
+
+initArrows(); place();
+$("play").addEventListener("click", () => setPlay(!playing));
+setPlay(!REDUCE && ARROW_SPEED > 0);   // เริ่มเล่นเอง ยกเว้นเครื่องตั้งค่าลดการเคลื่อนไหว (กดปุ่มเพื่อเล่นได้)
+refresh(); setInterval(refresh, REFRESH_MS);
+</script>
+</body>
+</html>
