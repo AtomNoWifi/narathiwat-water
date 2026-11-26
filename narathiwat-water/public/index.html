@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นราสู้ภัยน้ำ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --ico: url(data:image/png;base64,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); }
+  .ico { display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+  .ico.logo { width: 40px; height: 40px; margin-right: 24px; flex: none; color: #fff; }
+  .av .ico { width: 28px; height: 28px; color: #061845; }
+  .ic .ico { width: 19px; height: 19px; }
+  :root { --navy: #061845; --navy2: #2a3a6e; --blue: #3b5bdb; --ink: #111a33; --muted: #6b7488; --paper: #eef1f7; --line: #e4e8f0; --ph: 800px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Noto Sans Thai", system-ui, sans-serif; color: var(--ink); background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; }
+  :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+
+  /* ส่วนหัวสีกรมท่า */
+  .hero { background: var(--navy); color: #fff; padding: 0 0 90px; border-radius: 0 0 28px 28px; }
+  .nav { display: flex; align-items: center; gap: 8px; height: 76px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .logo { width: 40px; height: 40px; margin-right: 24px; flex: none; }
+  .nav a { color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 12px; font-size: 16px; }
+  .nav a:hover { background: rgba(255,255,255,.08); }
+  .nav a.on { background: var(--navy2); }
+  .who { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .wt { text-align: right; } .wt b { display: block; font-size: 15px; font-weight: 600; } .wt span { font-size: 12px; opacity: .75; }
+  .av { width: 44px; height: 44px; border-radius: 50%; background: #dfe7ff; display: grid; place-items: center; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; }
+  .chip { height: 44px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: transparent; color: #fff; font: inherit; font-size: 14px; padding: 0 14px; min-width: 0; }
+  .chip::placeholder { color: rgba(255,255,255,.6); }
+  select.chip option { color: #111; }
+  #q { flex: 0 1 340px; } #station { flex: 0 1 280px; }
+  .titlerow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-top: 30px; }
+  h1 { margin: 0; font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
+  .tools { display: flex; gap: 12px; align-items: center; }
+  .seg { display: flex; gap: 2px; padding: 3px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; }
+  .seg button { height: 38px; border: 0; border-radius: 9px; padding: 0 18px; background: transparent; color: #fff; font: inherit; font-size: 15px; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--navy2); }
+  #load { height: 44px; border: 0; border-radius: 10px; padding: 0 22px; background: var(--blue); color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+  #load:hover { background: #4a68e6; }
+  #status { margin-top: 10px; font-size: 13px; min-height: 18px; opacity: .88; }
+  #status.err { color: #ffb4b4; }
+
+  /* เนื้อหา: รายการสถานีซ้าย / สรุป + แผนที่ขวา */
+  .layout { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 18px; width: 100%; max-width: 1280px; margin: -64px auto 40px; padding: 0 32px; align-items: start; position: relative; }
+  .list { height: var(--ph); overflow: auto; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 8px; box-shadow: 0 4px 16px rgba(6,24,69,.12); }
+  .rcol { height: var(--ph); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat { background: #fff; border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(6,24,69,.1); min-width: 0; }
+  .stat h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+  .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .stat .v { font-size: 32px; font-weight: 600; margin: 10px 0 2px; }
+  .stat .v small { font-size: 15px; margin-left: 4px; }
+  .stat .s { font-size: 13px; color: var(--muted); } .stat .s.up { color: #c62828; } .stat .s.ok { color: #1b8a3a; }
+
+  .item { padding: 14px 12px; border-bottom: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+  .item:last-child { border-bottom: 0; }
+  .item:hover { background: #f7f8fd; }
+  .item.sel { background: #f4f6fd; box-shadow: inset 0 0 0 2px #c9d3fb; }
+  .ihead { display: flex; align-items: center; gap: 12px; }
+  .cir { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .ihead .t { flex: 1; min-width: 0; }
+  .ihead small { display: block; font-size: 12px; color: var(--muted); }
+  .ihead b { font-size: 16px; font-weight: 600; }
+  .tl { margin: 12px 0 0 14px; display: grid; grid-template-columns: 18px 1fr; row-gap: 12px; font-size: 14px; }
+  .tl i { width: 12px; height: 12px; margin-top: 5px; position: relative; display: block; }
+  .tl i.a { border-radius: 50%; background: var(--blue); }
+  .tl i.a::after { content: ""; position: absolute; left: 5px; top: 12px; height: 22px; border-left: 1px solid #c5cbd8; }
+  .tl i.b { background: var(--navy); }
+  .tl em { font-style: normal; color: var(--muted); font-size: 12px; margin-left: 8px; }
+
+  /* รายละเอียด/กราฟ (ย้ายเข้าการ์ดที่เลือกด้วย JS) */
+  #detail { margin-top: 12px; cursor: default; }
+  #detail .dh { display: flex; justify-content: space-between; align-items: center; }
+  #detail h4 { margin: 0; font-size: 16px; font-weight: 600; color: #26357a; }
+  #hours { height: 34px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 13px; padding: 0 8px; }
+  #ginfo { margin-top: 8px; font-size: 13.5px; line-height: 1.55; }
+  #ginfo .big { font-size: 16px; font-weight: 600; }
+  #gwrap { position: relative; height: 230px; margin-top: 8px; }
+  #gwrap .hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--muted); font-size: 13px; }
+  body.has-sel #ginfo { display: none; }
+  body:not(.has-sel) #detail .dh { display: none; }
+  body:not(.has-sel) #gwrap { height: auto; }
+  body:not(.has-sel) #gwrap canvas { display: none; }
+  body:not(.has-sel) #gwrap .hint { position: static; padding: 4px 0; justify-content: flex-start; text-align: left; }
+  .sumlist { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; } .sumlist li { margin: 3px 0; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
+  .stpill { display: inline-block; min-width: 56px; text-align: center; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+  /* แผนที่ */
+  #stage { position: relative; flex: 1; min-height: 340px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #cfd8dc; }
+  #map2d, #map3d { position: absolute; inset: 0; isolation: isolate; }
+  #map3d { visibility: hidden; }
+  body.m3d #map3d { visibility: visible; }
+  body.m3d #map2d { visibility: hidden; }
+  .legend { position: absolute; top: 12px; right: 12px; z-index: 6; display: flex; flex-direction: column; gap: 3px; background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 12px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .dock { position: absolute; left: 12px; bottom: 28px; z-index: 6; }
+  .dbtn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); display: grid; place-items: center; cursor: pointer; color: #111; font: inherit; font-weight: 700; font-size: 17px; }
+  .dbtn:hover { background: #eef1ff; } .dbtn.active { background: var(--navy); color: #fff; }
+  .pin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.6); cursor: pointer; display: grid; place-items: center; }
+  .pin .ico { width: 18px; height: 18px; }
+  .pinwrap.sel .pin, .pin.sel { transform: scale(1.4); box-shadow: 0 0 0 3px #000, 0 1px 6px rgba(0,0,0,.6); }
+  .pop { font-size: 13px; line-height: 1.5; font-family: "Noto Sans Thai", system-ui, sans-serif; }
+
+  /* มุมมองตาราง */
+  #tablepanel { flex: 1; min-height: 0; background: #fff; border-radius: 14px; border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(6,24,69,.1); }
+  body.list .rcol { height: auto; } body.list #stage { display: none; } body:not(.list) #tablepanel { display: none; }
+  .tbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+  .tbar h2 { margin: 0; font-size: 18px; font-weight: 600; }
+  .tbar button { height: 32px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .tscroll { flex: 1; min-height: 0; overflow: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { white-space: nowrap; position: sticky; top: 0; background: #f4f6fb; cursor: pointer; z-index: 1; }
+  th .hu { font-size: 10.5px; font-weight: 400; color: var(--muted); }
+  td .sub { font-size: 11px; color: var(--muted); }
+  td.nw { white-space: nowrap; } td.num, th.num { text-align: right; }
+  tbody tr { cursor: pointer; } tbody tr:hover { background: #f4f6fd; }
+  .stale { color: #8a5a00; }
+
+  @media (max-width: 980px) {
+    .hero { padding: 0 0 90px; } .wrap { padding: 0 16px; } .who { display: none; }
+    .layout { grid-template-columns: 1fr; margin: -64px auto 24px; padding: 0 12px; }
+    .list { height: auto; max-height: 560px; } .rcol { height: auto; }
+    .stats { grid-template-columns: 1fr; } #stage { flex: none; height: 62vh; } #tablepanel { height: 70vh; flex: none; }
+  }
+
+  .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .foot { margin-top: auto; background: #061845; color: #cfd8f2; padding: 40px 0 24px; font-size: 14px; line-height: 1.6; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
+  .foot b { display: block; color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .foot p { margin: 0; } .foot a { display: block; color: #cfd8f2; text-decoration: none; padding: 2px 0; } .foot a:hover { color: #fff; text-decoration: underline; }
+  .copy { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); font-size: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<header class="hero" id="top"><div class="wrap">
+  <nav class="nav" aria-label="เมนูหลัก">
+    <span class="ico logo" aria-hidden="true"></span>
+    <a href="#" class="on" aria-current="page">ระดับน้ำ</a>
+    <a href="flow.html">แผนผังการไหล</a>
+    <a href="naraweather.html">สถานีเรดาร์ (ทดลอง)</a>
+    <div class="who"><div class="wt"><b>นราสู้ภัยน้ำ</b><span>ข้อมูลจาก ThaiWater</span></div><div class="av"><span class="ico" aria-hidden="true"></span></div></div>
+  </nav>
+  <div class="filters">
+    <input id="q" class="chip" type="search" placeholder="ค้นหาชื่อสถานี รหัส แม่น้ำ อำเภอ" aria-label="ค้นหาสถานี">
+    <select id="station" class="chip" aria-label="เลือกสถานี"><option value="">สถานี: ทั้งหมด</option></select>
+  </div>
+  <div class="titlerow">
+    <h1>นราสู้ภัยน้ำ</h1>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="มุมมอง"><button id="vMap" aria-pressed="true">มุมมองแผนที่</button><button id="vList" aria-pressed="false">มุมมองตาราง</button></div>
+      <button id="load">โหลดข้อมูลใหม่</button>
+    </div>
+  </div>
+  <div id="status" role="status">กำลังโหลดข้อมูล...</div>
+</div></header>
+
+<div class="layout">
+  <aside class="list" id="list" aria-label="รายการสถานี">
+    <div id="detail">
+      <div class="dh"><h4>ระดับน้ำรายชั่วโมง</h4>
+        <select id="hours" aria-label="ช่วงเวลาของกราฟ"><option value="24">24 ชม.</option><option value="48">48 ชม.</option><option value="72">72 ชม.</option></select></div>
+      <div id="ginfo"></div>
+      <div id="gwrap"><canvas id="chart"></canvas><div class="hint" id="ghint"></div></div>
+    </div>
+  </aside>
+
+  <section class="rcol">
+    <div class="stats">
+      <div class="stat"><h3><span class="ic" style="background:#e3f6e8;color:#1b8a3a"><span class="ico" aria-hidden="true"></span></span>สถานีทั้งหมด</h3><div class="v" id="s1v">–</div><div class="s" id="s1s"></div></div>
+      <div class="stat"><h3><span class="ic" style="background:#fde7e7;color:#c62828"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>ปริมาณน้ำสูงสุด</h3><div class="v" id="s2v">–</div><div class="s" id="s2s"></div></div>
+      <div class="stat"><h3><span class="ic" style="background:#e3f1fd;color:#1565c0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg></span>ต้องเฝ้าระวัง</h3><div class="v" id="s3v">–</div><div class="s" id="s3s"></div></div>
+    </div>
+    <div id="stage">
+      <div id="map2d" aria-label="แผนที่แบบดั้งเดิม"></div>
+      <div id="map3d" aria-label="แผนที่ 3 มิติ"></div>
+      <div class="legend" id="legend" aria-label="คำอธิบายสี"></div>
+      <nav class="dock" aria-label="เมนูแผนที่"><button class="dbtn" id="b3d" title="สลับแผนที่ 2D / 3D" aria-label="สลับโหมดแผนที่ 3 มิติ" aria-pressed="false">3D</button></nav>
+    </div>
+    <div id="tablepanel">
+      <div class="tbar"><h2 id="ttitle">ตารางข้อมูล</h2><button id="clearSel" hidden>ดูทุกสถานี</button></div>
+      <div id="tunit" style="font-size:11px;color:var(--muted);margin-top:4px"></div>
+      <div class="tscroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><b>นราสู้ภัยน้ำ</b><p>ระบบติดตามระดับน้ำ จังหวัดนราธิวาส</p></div>
+    <div><b>แหล่งข้อมูล</b><p>ข้อมูลระดับน้ำจาก ThaiWater<br>อัปเดตอัตโนมัติทุก 60 นาที</p></div>
+    <div><b>เมนู</b><a href="index-new.html">ระดับน้ำ</a><a href="flow.html">แผนผังการไหล</a><a href="naraweather.html">สถานีเรดาร์ (ทดลอง)</a></div>
+    <div><b>ติดต่อ / หมายเหตุ</b><p>(ใส่ข้อมูลติดต่อหรือหมายเหตุของหน่วยงานที่นี่)</p></div>
+  </div>
+  <div class="wrap copy">© 2026 นราสู้ภัยน้ำ | ข้อมูลนี้ใช้เพื่อติดตามสถานการณ์เบื้องต้น</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* ===== ค่าคงที่ ===== */
+const PALETTE = ["#8b0000", "#f57c00", "#fbc02d", "#2e9e44", "#4fc3f7", "#0d2a8a"];  // แดงเข้ม ส้ม เหลือง เขียว ฟ้า น้ำเงิน
+const NA_COLOR = "#9e9e9e";
+const BOUNDARY_COLOR = "#7a0010";
+const H = 3600000, TZ = 7 * H;                  // แสดงเวลาตามเขตเวลาไทย (UTC+7)
+const REFRESH_MS = 5 * 60 * 1000;               // อ่านข้อมูลใหม่จากเซิร์ฟเวอร์ทุก 5 นาที (ไม่ได้เรียก ThaiWater)
+const STALE_HOURS = 3;
+const HIST_HOURS = 72;
+
+/* ===== ระดับตลิ่งจาก config.json (ใช้ code เป็น key หลัก) ===== */
+const BANK_TABLE = {
+  "X.119":  7.0,
+  "X.119A": 9.3,
+  "X.73":   14.9,
+  "X.73A":  26.8,
+  "X.274":  23.5,
+  "X.184":  31.4,
+  "SAY002": 35.03,
+  "SKN003": 24.02,
+  "SKN002": 114.1,
+  "SKN001": 95.05,
+  "X.199":  22.3,    // บ้านท่าเรือ (คำนวณจาก ระดับน้ำ + ต่ำกว่าตลิ่ง ที่เซิร์ฟเวอร์ส่งมา)
+  "TBV029": 72.66   // สะพานสามพี่น้อง (คำนวณแบบเดียวกัน)
+};
+
+/* ชื่อสำรอง (เผื่อ code เปลี่ยน) */
+const BANK_BY_NAME = {
+  "บ้านมูโน๊ะ": 7.0,
+  "บริเวณสะพานลันตู": 9.3,
+  "บ้านต้นหยงมัส": 14.9,
+  "บ้านบองอ": 26.8,
+  "บ้านบูเก๊ะตา": 23.5,
+  "บ้านซากอ": 31.4,
+  "ศรีสาคร": 35.03,
+  "สะพานกะลูบี บ้านสายปารี": 24.02,
+  "สะพานตาบัว บ้านยาเด๊ะ": 114.1,
+  "สะพานไอร์ปาโจ": 95.05,
+  "บ้านท่าเรือ": 22.3,
+  "สะพานสามพี่น้อง": 72.66
+};
+
+function normName(s) {
+  return String(s || "").replace(/^สถานี/, "").replace(/\s+/g, "").trim();
+}
+const BANK_LOOKUP = {};
+for (const [k, v] of Object.entries(BANK_BY_NAME)) BANK_LOOKUP[normName(k)] = v;
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const fmt = t => { const d = new Date(t + TZ); return pad(d.getUTCDate()) + "/" + pad(d.getUTCMonth() + 1) + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
+const num = (v, d = 2) => (v === null || v === undefined || !isFinite(v) ? "–" : Number(v).toFixed(d));
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => c !== null && c !== undefined && e.append(c));
+  return e;
+}
+function setStatus(m, err) { const s = $("status"); s.textContent = m; s.className = err ? "err" : ""; }
+
+/* ===== สถานะ ===== */
+let data = null, byKey = {}, selKey = "", mode = "2d", BINS = [10, 30, 50, 70, 100];
+let sortKey = "pct", sortAsc = false, chart = null, boundaryGeo = null, fitted = false;
+const pins = new Map();                         // key -> {m2, mk3, el3}
+let markers2 = null, boundary2 = null, map3d = null;
+
+/* ===== การจัดสี: % = (ระดับน้ำ / ระดับตลิ่ง) x 100  (ทั้งสองค่าเป็น ม.รทก.) =====
+   ระดับตลิ่งมาจากตาราง bankTable ใน config.json (อิงตามข้อมูลบน thaiwater.net)
+   ต่ำกว่าตลิ่ง (ม.) = ระดับตลิ่ง - ระดับน้ำ
+   เกณฑ์ % (capacityBins): <=10 | >10-30 | >30-50 | >50-70 | >70-100 | >100  ->  น้ำเงิน ฟ้า เขียว เหลือง ส้ม แดงเข้ม */
+const UNIT = "ม.รทก.";
+const LEVEL_NAMES = ["น้อยวิกฤต", "น้อย", "ปกติ", "ปกติ", "มาก", "ล้นตลิ่ง"];   // ลำดับ 0 (ต่ำสุด) .. 5 (เกิน 100%)
+function legendLabel(L) {
+  const range = L === 0 ? "≤ " + BINS[0] + "%" : L === BINS.length ? "> " + BINS[BINS.length - 1] + "%" : BINS[L - 1] + "–" + BINS[L] + "%";
+  return LEVEL_NAMES[L] + " (" + range + ")";
+}
+const colorOf = L => PALETTE[BINS.length - L];   // ลำดับสูง (ใกล้/เกินตลิ่ง) = สีแรก (แดงเข้ม)
+function inkOn(hex) {   // เลือกสีตัวอักษรให้อ่านง่ายบนพื้นสีนั้น
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
+}
+function statusOf(v, bank) {
+  const pct = v / bank * 100;
+  let L = BINS.findIndex(x => pct <= x); if (L < 0) L = BINS.length;
+  return { idx: L, color: colorOf(L), fb: bank - v, pct, label: LEVEL_NAMES[L], range: legendLabel(L) };
+}
+function classify(st) {
+  const v = st.latest ? st.latest.v : null, b = st.bank;
+  const ok = b !== null && b !== undefined && b > 0 && v !== null;
+  if (!ok) return { idx: -1, color: NA_COLOR, fb: b !== null && b !== undefined && v !== null ? b - v : null, pct: null, label: "ไม่มีข้อมูลระดับตลิ่ง" };
+  return statusOf(v, b);
+}
+function pill(c) {   // ช่องสี่เหลี่ยมแสดงสถานการณ์น้ำ
+  return el("span", { class: "stpill", style: "background:" + c.color + ";color:" + inkOn(c.color), title: c.range || c.label, text: c.idx < 0 ? "ไม่มีข้อมูล" : c.label });
+}
+function drawLegend() {
+  const lg = $("legend"); lg.replaceChildren();
+  for (let L = BINS.length; L >= 0; L--) lg.append(el("span", null, el("span", { class: "dot", style: "background:" + colorOf(L) }), legendLabel(L)));
+  lg.append(el("span", null, el("span", { class: "dot", style: "background:" + NA_COLOR }), "ไม่มีข้อมูลระดับตลิ่ง"));
+}
+function normName(s) {
+  return String(s || "")
+    .replace(/^สถานี/, "")
+    .replace(/\s+/g, "")
+    .trim();
+}
+
+/* map แบบ normalize อันเดิม
+const BANK_LOOKUP = {};
+for (const [k, v] of Object.entries(BANK_TABLE)) {
+  BANK_LOOKUP[normName(k)] = v;
+}
+*/
+
+/* ===== แผนที่ 2D (Leaflet) ===== */
+const map2d = L.map("map2d", { zoomControl: false }).setView([6.1, 101.9], 9);
+L.control.zoom({ position: "topleft" }).addTo(map2d);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map2d);
+markers2 = L.layerGroup().addTo(map2d);
+
+function popupNode(st) {
+  const c = classify(st), a = st.latest;
+  return el("div", { class: "pop" }, el("b", { text: st.name }), el("br"),
+    document.createTextNode((st.river ? st.river + " | " : "") + (st.amphoe ? "อ." + st.amphoe + " | " : "") + "รหัส " + st.code), el("br"),
+    document.createTextNode("ระดับน้ำ: " + num(a && a.v) + " " + UNIT), el("br"),
+    document.createTextNode("ระดับตลิ่ง: " + num(st.bank) + " " + UNIT), el("br"),
+    document.createTextNode("ต่ำกว่าตลิ่ง: " + num(c.fb) + " ม."), el("br"),
+    document.createTextNode("ระดับน้ำ ÷ ตลิ่ง: " + (c.pct === null ? "–" : c.pct.toFixed(1) + "% (" + c.label + ")")), el("br"),
+    document.createTextNode("วัดเมื่อ: " + (a ? fmt(a.t) : "–")));
+}
+function pinTitle(st) { return st.name + (st.latest ? " " + num(st.latest.v) + " " + UNIT : ""); }
+
+function drawMarkers2() {
+  markers2.clearLayers();
+  for (const st of data.stations) {
+    if (st.lat === null || st.lng === null) continue;
+    const c = classify(st);
+    const m = L.marker([st.lat, st.lng], {
+      icon: L.divIcon({ className: "pinwrap", html: '<div class="pin" style="background:' + c.color + ';color:' + inkOn(c.color) + '"><span class="ico"></span></div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+      title: pinTitle(st), keyboard: true
+    }).addTo(markers2);
+    m.bindPopup(popupNode(st), { offset: [0, -6] });
+    m.on("click", () => select(st.key, { from: "map" }));
+    pins.set(st.key, Object.assign(pins.get(st.key) || {}, { m2: m }));
+  }
+}
+function drawBoundary2() {
+  if (boundary2) { map2d.removeLayer(boundary2); boundary2 = null; }
+  if (!boundaryGeo) return;
+  boundary2 = L.geoJSON(boundaryGeo, { style: { color: BOUNDARY_COLOR, weight: 4, opacity: .95, fillColor: BOUNDARY_COLOR, fillOpacity: .05 }, interactive: false }).addTo(map2d);
+}
+
+/* ===== แผนที่ 3D (MapLibre GL) สร้างเมื่อกดปุ่ม 3D ครั้งแรก ===== */
+function ensure3d() {
+  if (map3d) return true;
+  if (typeof maplibregl === "undefined") { setStatus("โหลดไลบรารีแผนที่ 3 มิติ (MapLibre GL) ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต", true); return false; }
+  try {
+    const dem = { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 14 };
+    map3d = new maplibregl.Map({
+      container: "map3d", center: [101.9, 6.1], zoom: 8, pitch: 60, bearing: -15, maxPitch: 80,
+      style: { version: 8,
+        sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "&copy; OpenStreetMap" }, dem, demHill: dem },
+        layers: [{ id: "osm", type: "raster", source: "osm" },
+                 { id: "hill", type: "hillshade", source: "demHill", paint: { "hillshade-exaggeration": 0.35 } }],
+        terrain: { source: "dem", exaggeration: 1.6 } }
+    });
+  } catch (e) { map3d = null; setStatus("เบราว์เซอร์/อุปกรณ์นี้เปิดแผนที่ 3 มิติไม่ได้ (ต้องรองรับ WebGL): " + e.message, true); return false; }
+  map3d.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
+  map3d.on("load", syncBoundary3);
+  drawMarkers3();
+  return true;
+}
+function syncBoundary3() {
+  if (!map3d || !boundaryGeo || !map3d.isStyleLoaded()) return;
+  if (map3d.getSource("prov")) { map3d.getSource("prov").setData(boundaryGeo); return; }
+  map3d.addSource("prov", { type: "geojson", data: boundaryGeo });
+  map3d.addLayer({ id: "prov-fill", type: "fill", source: "prov", paint: { "fill-color": BOUNDARY_COLOR, "fill-opacity": 0.06 } });
+  map3d.addLayer({ id: "prov-line", type: "line", source: "prov", layout: { "line-join": "round" }, paint: { "line-color": BOUNDARY_COLOR, "line-width": 4, "line-opacity": 0.95 } });
+}
+function drawMarkers3() {
+  if (!map3d || !data) return;
+  pins.forEach(p => { if (p.mk3) p.mk3.remove(); p.mk3 = null; p.el3 = null; });
+  for (const st of data.stations) {
+    if (st.lat === null || st.lng === null) continue;
+    const c = classify(st);
+    const e = el("div", { class: "pin", style: "background:" + c.color + ";color:" + inkOn(c.color), title: pinTitle(st) });
+    e.innerHTML = '<span class="ico"></span>';
+    e.addEventListener("click", () => select(st.key, { from: "map" }));
+    const mk = new maplibregl.Marker({ element: e }).setLngLat([st.lng, st.lat])
+      .setPopup(new maplibregl.Popup({ offset: 16 }).setDOMContent(popupNode(st))).addTo(map3d);
+    pins.set(st.key, Object.assign(pins.get(st.key) || {}, { mk3: mk, el3: e }));
+  }
+  updateSel();
+}
+
+/* ===== มุมมองแผนที่ ===== */
+function panelPads() { return { left: 30, right: 30, top: 30, bottom: 30 }; }
+function boundsOf(geo) {
+  let w = 180, s = 90, e = -180, n = -90;
+  (function walk(c) { if (typeof c[0] === "number") { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(walk); })(geo.geometry.coordinates);
+  return [[w, s], [e, n]];
+}
+function fitView() {
+  let b = null;
+  if (boundaryGeo) b = boundsOf(boundaryGeo);
+  else if (data) {
+    const pts = data.stations.filter(s => s.lat !== null && s.lng !== null);
+    if (pts.length) b = [[Math.min(...pts.map(s => s.lng)), Math.min(...pts.map(s => s.lat))], [Math.max(...pts.map(s => s.lng)), Math.max(...pts.map(s => s.lat))]];
+  }
+  if (!b) return;
+  const p = panelPads();
+  map2d.invalidateSize();
+  map2d.fitBounds([[b[0][1], b[0][0]], [b[1][1], b[1][0]]], { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], animate: false });
+  if (map3d) { map3d.resize(); map3d.fitBounds(b, { padding: p, pitch: mode === "3d" ? 60 : map3d.getPitch(), duration: 0, maxZoom: 14 }); }
+  fitted = true;
+}
+
+function setMode(m) {
+  if (m === "3d" && !ensure3d()) return;
+  mode = m;
+  document.body.classList.toggle("m3d", m === "3d");
+  $("b3d").classList.toggle("active", m === "3d");
+  $("b3d").setAttribute("aria-pressed", String(m === "3d"));
+  if (m === "3d") {
+    const c = map2d.getCenter();
+    map3d.resize();
+    map3d.jumpTo({ center: [c.lng, c.lat], zoom: Math.max(0, map2d.getZoom() - 1), pitch: 60, bearing: -15 });   // ซูมของ MapLibre = ซูมของ Leaflet - 1
+    syncBoundary3();
+  } else {
+    const c = map3d.getCenter();
+    map2d.invalidateSize();
+    map2d.setView([c.lat, c.lng], map3d.getZoom() + 1, { animate: false });
+  }
+}
+
+/* ===== เลือกสถานี ===== */
+function updateSel() {
+  pins.forEach((p, k) => {
+    const on = k === selKey;
+    if (p.m2 && p.m2.getElement()) p.m2.getElement().classList.toggle("sel", on);
+    if (p.el3) p.el3.classList.toggle("sel", on);
+  });
+}
+function select(key, opt = {}) {
+  selKey = key || "";
+  $("station").value = selKey;
+  document.body.classList.toggle("has-sel", !!selKey); drawList();
+  updateSel(); drawGraphPanel(); drawTable();
+  if (opt.from === "map") { const e = document.querySelector(".item.sel"); if (e) e.scrollIntoView({ block: "nearest" }); }
+  if (selKey && opt.from !== "map") {   // เลือกจากรายการ/ตาราง: เลื่อนแผนที่ไปที่สถานีและเปิดป้าย
+    const st = byKey[selKey], p = pins.get(selKey) || {};
+    if (st && st.lat !== null) {
+      if (mode === "3d" && map3d) { map3d.easeTo({ center: [st.lng, st.lat], duration: 600 }); if (p.mk3 && !p.mk3.getPopup().isOpen()) p.mk3.togglePopup(); }
+      else { map2d.panTo([st.lat, st.lng]); if (p.m2) p.m2.openPopup(); }
+    }
+  }
+}
+
+/* ===== กราฟ (แกน x = เวลารายชั่วโมง, แกน y = ระดับน้ำ) ===== */
+function hourly(points, nowMs, hours) {
+  const b = new Map();
+  points.forEach(p => b.set(Math.floor(p.t / H) * H, p.v));   // ค่าสุดท้ายของแต่ละชั่วโมง
+  const end = Math.floor(nowMs / H) * H, start = end - (hours - 1) * H;
+  const labels = [], vals = []; let any = false;
+  for (let t = start; t <= end; t += H) {
+    const d = new Date(t + TZ);
+    labels.push((t === start || d.getUTCHours() === 0 ? pad(d.getUTCDate()) + "/" + pad(d.getUTCMonth() + 1) + " " : "") + pad(d.getUTCHours()) + ":00");
+    vals.push(b.has(t) ? b.get(t) : null); if (b.has(t)) any = true;
+  }
+  return any ? { labels, vals } : null;
+}
+function drawGraphPanel() {
+  const info = $("ginfo"), hint = $("ghint");
+  info.replaceChildren(); hint.style.display = "flex";
+  if (chart) { chart.destroy(); chart = null; }
+  if (!data) { hint.textContent = "ยังไม่มีข้อมูล"; return; }
+  if (!selKey) {   // ยังไม่เลือกสถานี: สรุปจำนวนตามสี
+    const counts = new Array(BINS.length + 2).fill(0);   // 0..BINS.length = ลำดับสี, ช่องสุดท้าย = ไม่มีข้อมูล
+    data.stations.forEach(s => { const c = classify(s); counts[c.idx < 0 ? BINS.length + 1 : c.idx]++; });
+    const rowsLi = [];
+    for (let L = BINS.length; L >= 0; L--) rowsLi.push(el("li", null, el("span", { class: "dot", style: "background:" + colorOf(L) }), legendLabel(L) + ": " + counts[L] + " สถานี"));
+    rowsLi.push(el("li", null, el("span", { class: "dot", style: "background:" + NA_COLOR }), "ไม่มีข้อมูลระดับตลิ่ง: " + counts[BINS.length + 1] + " สถานี"));
+    info.append(el("div", { class: "big", text: "ทั้งหมด " + data.stations.length + " สถานี" }), el("ul", { class: "sumlist" }, rowsLi));
+    hint.textContent = "เลือกสถานีจากรายการเพื่อดูกราฟระดับน้ำรายชั่วโมง";
+    return;
+  }
+  const st = byKey[selKey], c = classify(st), a = st.latest;
+  info.append(el("div", { class: "big" }, st.name, " ", pill(c)),
+    document.createTextNode((st.river ? st.river + " | " : "") + (st.amphoe ? "อ." + st.amphoe + " | " : "") + "รหัส " + st.code), el("br"),
+    document.createTextNode("ระดับน้ำ " + num(a && a.v) + " " + UNIT + " | ตลิ่ง " + num(st.bank) + " " + UNIT + " | ต่ำกว่าตลิ่ง " + num(c.fb) + " ม."), el("br"),
+    document.createTextNode("ระดับน้ำ ÷ ตลิ่ง = " + (c.pct === null ? "–" : c.pct.toFixed(1) + "%") + " | วัดเมื่อ " + (a ? fmt(a.t) + " น." : "–")));
+  const hours = +$("hours").value, h = hourly(st.history, data.serverTime, hours);
+  if (!h) { hint.textContent = "ยังไม่มีข้อมูลในช่วง " + hours + " ชั่วโมงที่ผ่านมา (ระบบอาจเพิ่งเริ่มเก็บข้อมูล หรือสถานีหยุดส่งข้อมูล)"; return; }
+  if (typeof Chart === "undefined") { hint.textContent = "โหลดไลบรารีกราฟไม่ได้"; return; }
+  hint.style.display = "none";
+  const datasets = [{ label: "ระดับน้ำ (" + UNIT + ")", data: h.vals, borderColor: "#02054f", backgroundColor: "rgba(2,5,79,.15)", tension: .25, spanGaps: false, pointRadius: 2.5, fill: true }];
+  if (st.bank !== null && st.bank !== undefined)
+    datasets.push({ label: "ระดับตลิ่ง (" + UNIT + ")", data: h.labels.map(() => st.bank), borderColor: BOUNDARY_COLOR, borderDash: [6, 4], pointRadius: 0, fill: false });
+  chart = new Chart($("chart"), { type: "line", data: { labels: h.labels, datasets },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: datasets.length > 1 } },
+      scales: { x: { title: { display: true, text: "เวลา (รายชั่วโมง)" }, ticks: { maxRotation: 60, autoSkip: true, maxTicksLimit: 12 } },
+                y: { title: { display: true, text: "ระดับน้ำ (" + UNIT + ")" } } } } });
+}
+
+/* ===== ตาราง ===== */
+const COLS = [
+  { k: "name", t: "สถานี", get: s => s.name },
+  { k: "level", t: "ระดับน้ำ", u: UNIT, num: true, get: s => (s.latest ? s.latest.v : null) },
+  { k: "bank", t: "ระดับตลิ่ง", u: UNIT, num: true, get: s => s.bank },
+  { k: "fb", t: "ต่ำกว่าตลิ่ง", u: "ม.", num: true, get: (s, c) => c.fb },
+  { k: "pct", t: "%", u: "น้ำ÷ตลิ่ง", num: true, get: (s, c) => c.pct },
+  { k: "st", t: "สถานการณ์น้ำ", get: (s, c) => c.pct },    // เรียงตาม % เช่นกัน
+  { k: "time", t: "วัดเมื่อ", get: s => (s.latest ? s.latest.t : null) }
+];
+const th = (text, unit, cls, onclick) => el("th", { class: cls || "", onclick }, text, unit ? el("div", { class: "hu", text: "(" + unit + ")" }) : null);
+function drawTable() {
+  const head = $("thead"), body = $("tbody");
+  head.replaceChildren(); body.replaceChildren();
+  $("clearSel").hidden = !selKey;
+  if (!data) return;
+  const unitNote = "หน่วย: ระดับน้ำและระดับตลิ่ง = " + UNIT + " (เมตรเทียบระดับน้ำทะเลปานกลาง) | ต่ำกว่าตลิ่ง = ตลิ่ง − ระดับน้ำ (ม.) | % = ระดับน้ำ ÷ ระดับตลิ่ง × 100";
+  if (selKey) {   // เลือกสถานี: แสดงข้อมูลรายชั่วโมงของสถานีนั้น (ใหม่ไปเก่า)
+    const st = byKey[selKey], bank = st.bank, hasBank = bank !== null && bank !== undefined && bank > 0;
+    $("ttitle").textContent = "ข้อมูลสถานี " + st.name;
+    $("tunit").textContent = unitNote + " | ย้อนหลัง " + HIST_HOURS + " ชม. ใหม่ไปเก่า";
+    head.append(el("tr", null, th("เวลา"), th("ระดับน้ำ", UNIT, "num"), th("ต่ำกว่าตลิ่ง", "ม.", "num"), th("%", "", "num"), th("สถานการณ์น้ำ")));
+    const rows = st.history.slice().reverse();
+    if (!rows.length) body.append(el("tr", null, el("td", { colspan: 5, text: "ยังไม่มีข้อมูลย้อนหลังของสถานีนี้" })));
+    rows.forEach(p => {
+      const c = hasBank ? statusOf(p.v, bank) : { idx: -1, color: NA_COLOR, fb: null, pct: null, label: "ไม่มีข้อมูลระดับตลิ่ง" };
+      body.append(el("tr", { style: "cursor:default" }, el("td", { class: "nw", text: fmt(p.t) }), el("td", { class: "num", text: num(p.v) }),
+        el("td", { class: "num", text: num(c.fb) }), el("td", { class: "num", text: c.pct === null ? "–" : c.pct.toFixed(1) }), el("td", null, pill(c))));
+    });
+    return;
+  }
+  $("ttitle").textContent = "ตารางข้อมูล (" + data.stations.length + " สถานี)";
+  $("tunit").textContent = unitNote + " | กดหัวคอลัมน์เพื่อเรียง กดแถวเพื่อดูกราฟ";
+  head.append(el("tr", null, COLS.map(c => th(c.t + (sortKey === c.k ? (sortAsc ? " ▲" : " ▼") : ""), c.u, c.num ? "num" : "",
+    () => { sortAsc = sortKey === c.k ? !sortAsc : (c.k === "pct" || c.k === "st" ? false : true); sortKey = c.k; drawTable(); }))));
+  const col = COLS.find(c => c.k === sortKey);
+  const empty = x => x === null || x === "" || x === undefined;
+  const rows = data.stations.map(s => ({ s, c: classify(s) })).sort((a, b) => {
+    const x = col.get(a.s, a.c), y = col.get(b.s, b.c);
+    if (empty(x)) return empty(y) ? 0 : 1;   // ค่าว่างไว้ท้ายเสมอ
+    if (empty(y)) return -1;
+    const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "th");
+    return sortAsc ? r : -r;
+  });
+  rows.forEach(({ s, c }) => {
+    const stale = s.latest && data.serverTime - s.latest.t > STALE_HOURS * H;
+    const sub = [s.river, s.amphoe ? "อ." + s.amphoe : ""].filter(Boolean).join(" · ");
+    body.append(el("tr", { onclick: () => select(s.key), title: c.idx < 0 ? c.label : c.label + " (" + c.range + ")" },
+      el("td", null, el("div", { text: s.name }), sub ? el("div", { class: "sub", text: sub }) : null),
+      el("td", { class: "num nw", text: num(s.latest && s.latest.v) }), el("td", { class: "num nw", text: num(s.bank) }), el("td", { class: "num nw", text: num(c.fb) }),
+      el("td", { class: "num nw", text: c.pct === null ? "–" : c.pct.toFixed(1) }), el("td", null, pill(c)),
+      el("td", { class: stale ? "stale" : "", text: s.latest ? fmt(s.latest.t) + (stale ? " (เก่า)" : "") : "–" })));
+  });
+  if (!rows.length) body.append(el("tr", null, el("td", { colspan: 7, text: "ยังไม่พบสถานี" })));
+}
+
+/* ===== โหลดและแสดงผล ===== */
+function render(d) {
+  data = d; byKey = {}; d.stations.forEach(s => (byKey[s.key] = s));
+
+   /* === override bank: ใช้ code ก่อน แล้ว fallback ไปชื่อ === */
+  d.stations.forEach(s => {
+    let bank = BANK_TABLE[s.code];
+    if (bank === undefined) bank = BANK_LOOKUP[normName(s.name)];
+    if (bank !== undefined) s.bank = bank;
+  });
+  /* ==================================================== */
+
+  if (Array.isArray(d.capacityBins) && d.capacityBins.length === 5) BINS = d.capacityBins;
+  if (selKey && !byKey[selKey]) selKey = "";
+  // ... ที่เหลือเหมือนเดิม
+
+  if (Array.isArray(d.capacityBins) && d.capacityBins.length === 5) BINS = d.capacityBins;
+  if (selKey && !byKey[selKey]) selKey = "";
+  const sel = $("station"); sel.replaceChildren(el("option", { value: "", text: "สถานี: ทั้งหมด" }));
+  d.stations.forEach(s => sel.append(el("option", { value: s.key, text: s.name + (s.amphoe ? " (อ." + s.amphoe + ")" : "") + " [" + s.code + "]" })));
+  sel.value = selKey;
+  drawLegend();
+  pins.clear(); drawMarkers2(); drawMarkers3(); updateSel();
+  document.body.classList.toggle("has-sel", !!selKey); drawStats(); drawList();
+  drawGraphPanel(); drawTable();
+  if (!fitted && d.stations.length) fitView();
+
+  const st = d.status; let msg;
+  msg = st.lastOk ? "ดึงข้อมูลจาก ThaiWater ล่าสุด " + fmt(st.lastOk) + " น. | ทุก " + st.pollMinutes + " นาที | พบ " + d.stations.length + " สถานีใน" + d.province
+                  : "ระบบยังไม่เคยดึงข้อมูลจาก ThaiWater สำเร็จ";
+  if (st.error) msg += " | ดึงล่าสุดไม่สำเร็จ: " + st.error;
+  if (st.missing && st.missing.length) msg += " | ไม่พบสถานี: " + st.missing.join(", ");
+  const noBank = d.stations.filter(x => classify(x).idx < 0).length;
+  if (noBank) msg += " | " + noBank + " สถานียังไม่มีระดับตลิ่ง (เพิ่มใน bankTable ของ config.json)";
+  if (!st.hasBoundary) msg += " | ยังไม่มีเส้นกรอบจังหวัด" + (st.boundaryError ? " (" + st.boundaryError + ")" : "");
+  setStatus(msg, !!st.error || !st.lastOk || (st.missing && st.missing.length > 0));
+}
+
+async function loadBoundary(apiUrl) {
+  if (boundaryGeo) return;
+  try {
+    const res = await fetch(apiUrl.replace(/\/data(\?.*)?$/, "/boundary"), { cache: "force-cache" });
+    if (!res.ok) return;
+    boundaryGeo = await res.json();
+    drawBoundary2(); syncBoundary3();
+    fitView();
+  } catch (e) { /* ไม่มีเส้นกรอบก็ยังใช้งานได้ */ }
+}
+
+async function refresh() {
+  const base = "/api/data";
+  const url = base + (base.includes("?") ? "&" : "?") + "hours=" + HIST_HOURS;
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status + " จาก " + new URL(url, location.href).href);
+    const d = await res.json();
+    if (!Array.isArray(d.stations)) throw new Error("ข้อมูลที่ได้ไม่ใช่รูปแบบของระบบนี้ (ต้องมี stations)");
+    render(d);
+    loadBoundary(base);
+  } catch (e) { setStatus("โหลดข้อมูลไม่สำเร็จ: " + e.message + " (จะลองใหม่อัตโนมัติ)", true); }
+}
+
+/* ===== รายการสถานี (ซ้าย) และการ์ดสรุป (บน) ===== */
+const DROP_SVG = '<span class="ico" aria-hidden="true"></span>';
+function drawStats() {
+  const ok = data.stations.map(s => ({ s, c: classify(s) })).filter(x => x.c.pct !== null).sort((a, b) => b.c.pct - a.c.pct);
+  const warn = ok.filter(x => x.c.idx >= BINS.length - 1), over = ok.filter(x => x.c.idx === BINS.length).length;
+  const last = Math.max(0, ...data.stations.map(s => (s.latest ? s.latest.t : 0)));
+  $("s1v").replaceChildren(String(data.stations.length), el("small", { text: "สถานี" }));
+  $("s1s").textContent = last ? "ข้อมูลล่าสุด " + fmt(last) + " น." : "ยังไม่มีข้อมูล";
+  const hi = data.stations.filter(s => s.latest).sort((a, b) => b.latest.v - a.latest.v)[0];
+  $("s2v").replaceChildren(hi ? num(hi.latest.v) : "–", el("small", { text: UNIT }));
+  $("s2s").textContent = hi ? hi.name + " | " + classify(hi).label : "ยังไม่มีข้อมูล";
+  $("s2s").className = "s " + (hi && classify(hi).idx >= BINS.length - 1 ? "up" : "ok");
+  $("s3v").replaceChildren(String(warn.length), el("small", { text: "สถานี" }));
+  $("s3s").textContent = warn.length ? "ล้นตลิ่ง " + over + " สถานี (เกิน " + BINS[BINS.length - 2] + "%)" : "ไม่มีสถานีเกิน " + BINS[BINS.length - 2] + "%";
+  $("s3s").className = "s " + (warn.length ? "up" : "ok");
+}
+function drawList() {
+  const list = $("list"), detail = $("detail"), y = list.scrollTop, q = $("q").value.trim().toLowerCase();
+  list.replaceChildren();
+  const all = el("div", { class: "item" + (selKey ? "" : " sel"), onclick: () => select("") },
+    el("div", { class: "ihead" }, el("span", { class: "cir", style: "background:#061845;color:#fff" }), el("div", { class: "t" }, el("small", { text: "ภาพรวม" }), el("b", { text: "ทุกสถานี" + (data ? " (" + data.stations.length + ")" : "") }))));
+  all.querySelector(".cir").innerHTML = DROP_SVG;
+  if (!selKey) all.append(detail);
+  list.append(all);
+  if (data) data.stations.map(s => ({ s, c: classify(s) }))
+    .filter(({ s }) => !q || [s.name, s.code, s.river, s.amphoe].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.c.pct === null ? -1 : b.c.pct) - (a.c.pct === null ? -1 : a.c.pct))
+    .forEach(({ s, c }) => {
+      const a = s.latest, cir = el("span", { class: "cir", style: "background:" + c.color + ";color:" + inkOn(c.color) });
+      cir.innerHTML = DROP_SVG;
+      const card = el("div", { class: "item" + (s.key === selKey ? " sel" : ""), onclick: () => select(s.key) },
+        el("div", { class: "ihead" }, cir, el("div", { class: "t" }, el("small", { text: "รหัส " + s.code + (s.amphoe ? " | อ." + s.amphoe : "") }), el("b", { text: s.name })), pill(c)),
+        el("div", { class: "tl" }, el("i", { class: "a" }), el("div", null, "ระดับน้ำ " + num(a && a.v) + " " + UNIT, el("em", { text: a ? fmt(a.t) + " น." : "–" })),
+          el("i", { class: "b" }), el("div", null, "ตลิ่ง " + num(s.bank) + " " + UNIT, el("em", { text: "ต่ำกว่า " + num(c.fb) + " ม." }))));
+      if (s.key === selKey) card.append(detail);
+      list.append(card);
+    });
+  list.scrollTop = y;
+}
+
+/* ===== เหตุการณ์ ===== */
+$("load").addEventListener("click", refresh);
+$("station").addEventListener("change", e => select(e.target.value));
+$("hours").addEventListener("change", drawGraphPanel);
+$("clearSel").addEventListener("click", () => select(""));
+$("b3d").addEventListener("click", () => setMode(mode === "3d" ? "2d" : "3d"));
+function setView(isList) { document.body.classList.toggle("list", isList); $("vMap").setAttribute("aria-pressed", String(!isList)); $("vList").setAttribute("aria-pressed", String(isList)); if (!isList) { map2d.invalidateSize(); if (map3d) map3d.resize(); } }
+$("vMap").addEventListener("click", () => setView(false));
+$("vList").addEventListener("click", () => setView(true));
+$("q").addEventListener("input", drawList);
+$("detail").addEventListener("click", e => e.stopPropagation());
+const setHdr = () => document.documentElement.style.setProperty("--hdr", $("top").getBoundingClientRect().bottom + "px");
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { setHdr(); map2d.invalidateSize(); if (map3d) map3d.resize(); }).observe($("stage"));
+addEventListener("resize", () => { setHdr(); map2d.invalidateSize(); if (map3d) map3d.resize(); });
+setHdr();
+refresh();
+setInterval(refresh, REFRESH_MS);
+</script>
+</body>
+</html>
