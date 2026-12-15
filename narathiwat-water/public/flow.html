@@ -290,13 +290,17 @@ function drawMap() {
     const grp = S("g", { class: "hit", tabindex: 0, role: "button", "aria-label": "ดูรายละเอียดสถานี " + cfg.name, style: "cursor:pointer" });
     grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 70, fill: "transparent" }));
     if ((c.pct !== null && c.pct > 95) || (isFinite(c.fb) && c.fb <= 1)) {   // วงกลมหดเข้าออกเตือน: น้ำเกิน 95% ของตลิ่ง หรือห่างตลิ่งไม่เกิน 1 ม.
-      const ring = S("circle", { cx: cfg.x, cy: cfg.y, r: 46, fill: "none", stroke: "#e52038", "stroke-width": 9 });
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) ring.setAttribute("r", 60);
-      else {
-        ring.append(S("animate", { attributeName: "r", values: "46;92;46", dur: "1.8s", repeatCount: "indefinite" }));
-        ring.append(S("animate", { attributeName: "opacity", values: "0.95;0;0.95", dur: "1.8s", repeatCount: "indefinite" }));
-      }
-      grp.append(ring);
+      const mk = (r0, r1, w, o0, o1) => {
+        const c = S("circle", { cx: cfg.x, cy: cfg.y, r: r0, fill: "none", stroke: "#e52038", "stroke-width": w, opacity: o0 });
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const sp = { calcMode: "spline", keyTimes: "0;0.5;1", keySplines: "0.4 0 0.6 1;0.4 0 0.6 1", dur: "1.2s", repeatCount: "indefinite" };
+          c.append(S("animate", { attributeName: "r", values: r0 + ";" + r1 + ";" + r0, ...sp }));
+          c.append(S("animate", { attributeName: "opacity", values: o0 + ";" + o1 + ";" + o0, ...sp }));
+        }
+        return c;
+      };
+      grp.append(mk(52, 68, 9, 0.95, 0.95), mk(66, 92, 6, 0.4, 0.1));
+      void 0;
     }
     if (cfg.code === selCode) grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 62, fill: "none", stroke: "#f0a500", "stroke-width": 9 }));
     grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 42, fill: c.color, stroke: "#000", "stroke-width": 6 }));
