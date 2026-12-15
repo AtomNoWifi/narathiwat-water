@@ -283,6 +283,15 @@ const STALE_HOURS = 3;
 const HIST_HOURS = 168;                         // เก็บ/แสดงกราฟย้อนหลังสูงสุด 1 สัปดาห์
 const NW_API = "https://naraweather.com/api.php", NW_SRC = "มนร. (ทดสอบ)", NW_EVERY = 5 * 60 * 1000;
 const NW_VILLAGE = {};   // ใส่ชื่อหมู่บ้านของเซ็นเซอร์ มนร. ตาม station_id เช่น { "1": "บ้านมูโน๊ะ", "5": "บ้านลันตู" }
+/* ระดับตลิ่งที่แนะนำของสถานี มนร. (ม.รทก.) จากตารางของมหาวิทยาลัย — คีย์คือเลขใน "สถานีที่ N" */
+const NW_BANK = {
+  "1": { bank: 37.30,  note: "GEM-15 | ความมั่นใจปานกลาง" },               // มะรือโบตก (คลองบูเก๊ะฮูลู)
+  "2": { bank: 12.55,  note: "GEM-15 | ความมั่นใจปานกลาง" },               // ต้นหยงมัส (คลองต้นหยงมัส)
+  "3": { bank: 53.5,   note: "ตลิ่งชั่วคราว | FABDEM ช่วง 53.5–56.8 | ความมั่นใจต่ำ" },   // ช้างเผือก (แม่น้ำสายบุรี)
+  "4": { bank: 38.61,  note: "GEM-15 | ความมั่นใจต่ำ" },                   // ผดุงมาตร (คลองบองอ)
+  "5": { bank: 105.86, note: "GEM-15 | ความมั่นใจค่อนข้างดี" },            // สุคิริน (คลองสอวอ)
+  "6": { bank: 105.5,  note: "ตลิ่งชั่วคราว | น้ำท่วมจริง 29 พ.ย. | ความมั่นใจปานกลาง" }  // มาโมง (คลองคาลอ)
+};
 const srcOf = s => s.source || "ThaiWater";
 const villageOf = s => (s.village ? "หมู่บ้าน: " + s.village : "");
 
@@ -406,6 +415,7 @@ function popupNode(st) {
   return el("div", { class: "pop" }, el("b", { text: st.name }), el("br"),
     document.createTextNode((st.river ? st.river + " | " : "") + (st.amphoe ? "อ." + st.amphoe + " | " : "") + "รหัส " + st.code), el("br"),
     document.createTextNode("ที่มา: " + srcOf(st) + (st.village ? " | " + villageOf(st) : "")), el("br"),
+    st.bankNote ? document.createTextNode("ตลิ่ง: " + st.bankNote) : null, st.bankNote ? el("br") : null,
     document.createTextNode("ระดับน้ำ: " + num(a && a.v) + " " + UNIT), el("br"),
     document.createTextNode("ระดับตลิ่ง: " + num(st.bank) + " " + UNIT), el("br"),
     document.createTextNode("ต่ำกว่าตลิ่ง: " + num(c.fb) + " ม."), el("br"),
@@ -659,6 +669,10 @@ function drawTable() {
 
 /* ===== สถานีเซ็นเซอร์ มนร. (naraweather.com) รวมเข้าแผนที่เดียวกับ ThaiWater ===== */
 const thTime = x => Date.parse(String(x).replace(" ", "T") + "+07:00");   // เวลาไทย -> epoch ms
+function nwBank(s) {   // ใช้ระดับตลิ่งแนะนำถ้ามี ไม่งั้นใช้ความสูงเซ็นเซอร์เดิม
+  const n = (String(s.name).match(/สถานีที่\s*(\d+)/) || [])[1] || String(s.station_id), o = NW_BANK[n];
+  return o ? { bank: o.bank, note: o.note } : { bank: s.sensor_height_msl, note: "" };
+}
 async function getJson(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 let nwCache = null, nwAt = 0;
 async function loadNW() {
@@ -672,7 +686,7 @@ async function loadNW() {
       const l = s.latest && isFinite(s.latest.water_level_msl) ? { t: thTime(s.latest.datetime), v: s.latest.water_level_msl } : null;
       if (l && (!hist.length || l.t > hist[hist.length - 1].t)) hist.push(l);
       return { key: "NW" + s.station_id, code: "NW" + s.station_id, name: String(s.name).replace(/\s*อ\.\S+/, ""), amphoe: ((String(s.name).match(/อ\.(\S+)/)) || [])[1] || "",
-        river: s.river, lat: s.latitude == null ? null : +s.latitude, lng: s.longitude == null ? null : +s.longitude, bank: s.sensor_height_msl,
+        river: s.river, lat: s.latitude == null ? null : +s.latitude, lng: s.longitude == null ? null : +s.longitude, bank: nwBank(s).bank, bankNote: nwBank(s).note,
         latest: l, history: hist, source: NW_SRC, village: NW_VILLAGE[s.station_id] || s.village || s.village_name || "" };
     }));
     nwAt = Date.now(); return nwCache;
@@ -775,7 +789,7 @@ function drawList() {
       const a = s.latest, cir = el("span", { class: "cir", style: "background:" + c.color + ";color:" + inkOn(c.color) });
       cir.innerHTML = DROP_SVG;
       const card = el("div", { class: "item" + (s.key === selKey ? " sel" : ""), onclick: () => select(isMob() && s.key === selKey ? "" : s.key) },
-        el("div", { class: "ihead" }, cir, el("div", { class: "t" }, el("small", { text: "รหัส " + s.code + (s.amphoe ? " | อ." + s.amphoe : "") }), el("small", { text: "ที่มา: " + srcOf(s) + (s.village ? " | " + villageOf(s) : "") }), el("b", { text: s.name })), pill(c)),
+        el("div", { class: "ihead" }, cir, el("div", { class: "t" }, el("small", { text: "รหัส " + s.code + (s.amphoe ? " | อ." + s.amphoe : "") }), el("small", { text: "ที่มา: " + srcOf(s) + (s.village ? " | " + villageOf(s) : "") }), s.bankNote ? el("small", { text: "ตลิ่ง: " + s.bankNote }) : null, el("b", { text: s.name })), pill(c)),
         el("div", { class: "tl" }, el("i", { class: "a" }), el("div", null, "ระดับน้ำ " + num(a && a.v) + " " + UNIT, el("em", { text: a ? fmt(a.t) + " น." : "–" })),
           el("i", { class: "b" }), el("div", null, "ตลิ่ง " + num(s.bank) + " " + UNIT, el("em", { text: "ต่ำกว่า " + num(c.fb) + " ม." }))));
       if (s.key === selKey) card.append(detail);
