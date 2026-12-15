@@ -289,6 +289,15 @@ function drawMap() {
     const s = find(cfg.code), c = classify(s); cfg.col = c.color;
     const grp = S("g", { class: "hit", tabindex: 0, role: "button", "aria-label": "ดูรายละเอียดสถานี " + cfg.name, style: "cursor:pointer" });
     grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 70, fill: "transparent" }));
+    if ((c.pct !== null && c.pct > 95) || (isFinite(c.fb) && c.fb <= 1)) {   // วงกลมหดเข้าออกเตือน: น้ำเกิน 95% ของตลิ่ง หรือห่างตลิ่งไม่เกิน 1 ม.
+      const ring = S("circle", { cx: cfg.x, cy: cfg.y, r: 46, fill: "none", stroke: "#e52038", "stroke-width": 9 });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) ring.setAttribute("r", 60);
+      else {
+        ring.append(S("animate", { attributeName: "r", values: "46;92;46", dur: "1.8s", repeatCount: "indefinite" }));
+        ring.append(S("animate", { attributeName: "opacity", values: "0.95;0;0.95", dur: "1.8s", repeatCount: "indefinite" }));
+      }
+      grp.append(ring);
+    }
     if (cfg.code === selCode) grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 62, fill: "none", stroke: "#f0a500", "stroke-width": 9 }));
     grp.append(S("circle", { cx: cfg.x, cy: cfg.y, r: 42, fill: c.color, stroke: "#000", "stroke-width": 6 }));
     const f = { x: cfg.x + cfg.lx, "text-anchor": cfg.anchor, "font-family": "Noto Sans Thai, system-ui, sans-serif" };
