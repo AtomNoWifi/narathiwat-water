@@ -105,6 +105,24 @@
   .pin .ico { width: 18px; height: 18px; }
   .pinwrap.sel .pin, .pin.sel { transform: scale(1.4); box-shadow: 0 0 0 3px #000, 0 1px 6px rgba(0,0,0,.6); }
   .pin.nw { border-radius: 9px; }
+  @keyframes alertPulse { 0% { box-shadow: 0 0 0 0 rgba(229,32,56,.9), 0 1px 6px rgba(0,0,0,.6); } 70% { box-shadow: 0 0 0 26px rgba(229,32,56,0), 0 1px 6px rgba(0,0,0,.6); } 100% { box-shadow: 0 0 0 0 rgba(229,32,56,0), 0 1px 6px rgba(0,0,0,.6); } }
+  .pin.alert { animation: alertPulse 1.6s ease-out infinite; }
+  @keyframes bellRing { 0%, 55%, 100% { transform: rotate(0); } 10% { transform: rotate(16deg); } 20% { transform: rotate(-14deg); } 30% { transform: rotate(10deg); } 40% { transform: rotate(-6deg); } }
+  @media (prefers-reduced-motion: reduce) { .pin.alert { animation: none; box-shadow: 0 0 0 5px rgba(229,32,56,.7), 0 1px 6px rgba(0,0,0,.6); } .alertbtn.on svg { animation: none; } }
+  .alertbtn { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+  .alertbtn.on { background: #c8102e; border-color: #c8102e; font-weight: 600; }
+  .alertbtn.on svg { animation: bellRing 2.4s ease-in-out infinite; transform-origin: 50% 10%; }
+  .alertpanel { margin-top: 12px; padding: 14px 16px; background: #fff; color: var(--ink); border-radius: 14px; max-height: 60vh; overflow: auto; box-shadow: 0 8px 28px rgba(6,24,69,.25); }
+  .alertpanel[hidden] { display: none; }
+  .alertpanel .ah { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; } .alertpanel .ah2 { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .alertpanel button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); } .alertpanel .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .alertpanel .x { border: 0; font-size: 16px; padding: 4px 8px; }
+  .alertpanel .al { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); } .alertpanel .al .ab { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .alertpanel .d { font-size: 13px; color: #4a5568; margin-top: 2px; } .alertpanel .why { color: #c8102e; font-weight: 600; } .alertpanel .al a { font-size: 13px; }
+  .alertpanel .go { flex: none; background: #26357a; color: #fff; border-color: #26357a; }
+  .alertpanel .empty { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+  .alertpanel .alog { margin-top: 8px; max-height: 200px; overflow: auto; font-size: 13px; } .alertpanel .lr { padding: 4px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+  .popal { margin: 4px 0; color: #c8102e; font-weight: 600; }
   .legend b { font-size: 11px; } .legend .shp { margin-top: 2px; color: #555; }
   #rng { margin-top: 10px; font-size: 13px; } #rng .rt { font-weight: 600; color: #26357a; }
   body:not(.has-sel) #rng { display: none; }
@@ -161,7 +179,9 @@
     .nav .menu a.on { background: #e8edff; color: var(--navy); font-weight: 600; }
 
     .filters { padding-top: 12px; gap: 10px; }
-    #q, #station { flex: 1 1 100%; width: 100%; }
+    #q, #station, #alertBtn { flex: 1 1 100%; width: 100%; }
+    .alertbtn { justify-content: center; }
+    .alertpanel .al { flex-wrap: wrap; } .alertpanel .go { width: 100%; }
     .chip { height: 46px; font-size: 15px; }
     h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .titlerow { padding-top: 12px; }
@@ -218,7 +238,9 @@
   <div class="filters">
     <input id="q" class="chip" type="search" placeholder="ค้นหาชื่อสถานี รหัส แม่น้ำ อำเภอ" aria-label="ค้นหาสถานี">
     <select id="station" class="chip" aria-label="เลือกสถานี"><option value="">สถานี: ทั้งหมด</option></select>
+    <button id="alertBtn" class="chip alertbtn" type="button" aria-expanded="false" aria-controls="alertPanel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg><span id="alertTxt">ไม่มีแจ้งเตือน</span></button>
   </div>
+  <div id="alertPanel" class="alertpanel" hidden></div>
   <div class="titlerow">
     <h1>นราสู้ภัยน้ำ</h1>
     <div class="tools">
@@ -292,6 +314,8 @@ const NW_BANK = {
   "5": { bank: 105.86, note: "GEM-15 | ความมั่นใจค่อนข้างดี" },            // สุคิริน (คลองสอวอ)
   "6": { bank: 105.5,  note: "ตลิ่งชั่วคราว | น้ำท่วมจริง 29 พ.ย. | ความมั่นใจปานกลาง" }  // มาโมง (คลองคาลอ)
 };
+const ALERT_PCT = 95, ALERT_M = 1;              // แจ้งเตือนเมื่อน้ำเกิน 95% ของตลิ่ง หรือน้ำห่างเซนเซอร์/ตลิ่งไม่เกิน 1 ม.
+const LOG_KEY = "nara_alert_log_v1", STATE_KEY = "nara_alert_state_v1";
 const srcOf = s => s.source || "ThaiWater";
 const villageOf = s => (s.village ? "หมู่บ้าน: " + s.village : "");
 
@@ -412,7 +436,9 @@ markers2 = L.layerGroup().addTo(map2d);
 
 function popupNode(st) {
   const c = classify(st), a = st.latest;
+  const al = alertOf(st);
   return el("div", { class: "pop" }, el("b", { text: st.name }), el("br"),
+    al ? el("div", { class: "popal", text: "⚠ " + al.why.join(" • ") }) : null,
     document.createTextNode((st.river ? st.river + " | " : "") + (st.amphoe ? "อ." + st.amphoe + " | " : "") + "รหัส " + st.code), el("br"),
     document.createTextNode("ที่มา: " + srcOf(st) + (st.village ? " | " + villageOf(st) : "")), el("br"),
     st.bankNote ? document.createTextNode("ตลิ่ง: " + st.bankNote) : null, st.bankNote ? el("br") : null,
@@ -422,7 +448,71 @@ function popupNode(st) {
     document.createTextNode("ระดับน้ำ ÷ ตลิ่ง: " + (c.pct === null ? "–" : c.pct.toFixed(1) + "% (" + c.label + ")")), el("br"),
     document.createTextNode("วัดเมื่อ: " + (a ? fmt(a.t) : "–")));
 }
-function pinTitle(st) { return st.name + (st.latest ? " " + num(st.latest.v) + " " + UNIT : ""); }
+/* ===== แจ้งเตือน: น้ำเกิน 95% ของตลิ่ง หรือน้ำห่างเซนเซอร์ (สถานี มนร.) / ตลิ่ง (ThaiWater) ไม่เกิน 1 ม. ===== */
+function alertOf(st) {
+  const a = st.latest; if (!a) return null;
+  const c = classify(st), why = [];
+  if (c.pct !== null && c.pct > ALERT_PCT) why.push("น้ำเกิน " + ALERT_PCT + "% ของตลิ่ง (" + c.pct.toFixed(1) + "%)");
+  const hasSensor = st.sensorH !== undefined && st.sensorH !== null && isFinite(st.sensorH);
+  const ref = hasSensor ? +st.sensorH : (st.bank !== null && st.bank !== undefined && isFinite(st.bank) ? +st.bank : null);
+  const refName = hasSensor ? "เซนเซอร์" : "ตลิ่ง", gap = ref === null ? null : ref - a.v;
+  if (gap !== null && gap <= ALERT_M) why.push("น้ำห่างจาก" + refName + " " + gap.toFixed(2) + " ม. (ไม่เกิน " + ALERT_M + " ม.)");
+  return why.length ? { why, pct: c.pct, gap, refName, color: c.color, stale: Date.now() - a.t > 3 * H } : null;
+}
+const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* เก็บไม่ได้ก็ใช้งานต่อได้ */ } } };
+let alertOpen = false;
+const alertList = () => (data ? data.stations : []).map(st => ({ st, al: alertOf(st) })).filter(x => x.al).sort((x, y) => (y.al.pct || 0) - (x.al.pct || 0));
+function updateAlertLog(list) {   // บันทึกครั้งที่สถานี "เริ่ม" เข้าเงื่อนไข (เก็บในเบราว์เซอร์เครื่องนี้)
+  const state = store.get(STATE_KEY, {}), log = store.get(LOG_KEY, []), now = Date.now(), cur = {};
+  list.forEach(({ st, al }) => {
+    cur[st.key] = 1;
+    if (!state[st.key]) log.unshift({ t: now, ot: st.latest.t, name: st.name, src: srcOf(st), code: st.code, v: st.latest.v, pct: al.pct, gap: al.gap, ref: al.refName, why: al.why.join(" ; "), amphoe: st.amphoe || "", village: st.village || "", lat: st.lat, lng: st.lng });
+  });
+  Object.keys(state).forEach(k => { if (!byKey[k]) cur[k] = 1; });   // สถานีที่ข้อมูลหายชั่วคราว ไม่นับเป็นเหตุการณ์ใหม่
+  store.set(STATE_KEY, cur); store.set(LOG_KEY, log.slice(0, 300));
+}
+function focusStation(key) {
+  if (document.body.classList.contains("list")) setView(false);
+  select(key); $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function exportLog() {
+  const rows = store.get(LOG_KEY, []), q = v => '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+  const head = ["เวลาที่ตรวจพบ", "เวลาของข้อมูล", "สถานี", "ที่มา", "รหัส", "ระดับน้ำ (ม.รทก.)", "% ของตลิ่ง", "ระยะห่าง (ม.)", "อ้างอิง", "เหตุผล", "อำเภอ", "หมู่บ้าน", "ละติจูด", "ลองจิจูด"];
+  const lines = [head.map(q).join(",")].concat(rows.map(r => [fmt(r.t), fmt(r.ot), r.name, r.src, r.code, r.v, r.pct === null || r.pct === undefined ? "" : r.pct.toFixed(1), r.gap === null || r.gap === undefined ? "" : r.gap.toFixed(2), r.ref, r.why, r.amphoe, r.village, r.lat, r.lng].map(q).join(",")));
+  const a = el("a", { href: URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" })), download: "water-alert-log.csv" });
+  document.body.append(a); a.click(); a.remove();
+}
+function drawAlerts() {
+  const list = alertList(), btn = $("alertBtn"), box = $("alertPanel");
+  updateAlertLog(list);
+  btn.classList.toggle("on", list.length > 0);
+  $("alertTxt").textContent = list.length ? "แจ้งเตือน " + list.length + " จุด" : "ไม่มีแจ้งเตือน";
+  btn.setAttribute("aria-expanded", String(alertOpen));
+  box.hidden = !alertOpen; if (!alertOpen) return;
+  box.replaceChildren();
+  box.append(el("div", { class: "ah" }, el("b", { text: "น้ำเกิน " + ALERT_PCT + "% ของตลิ่ง หรือห่างเซนเซอร์/ตลิ่งไม่เกิน " + ALERT_M + " ม." }), el("button", { class: "x", "aria-label": "ปิด", text: "✕", onclick: () => { alertOpen = false; drawAlerts(); } })));
+  if (!list.length) box.append(el("p", { class: "empty", text: "ตอนนี้ไม่มีสถานีที่เข้าเงื่อนไข" }));
+  list.forEach(({ st, al }) => {
+    const a = st.latest, pos = [st.amphoe ? "อ." + st.amphoe : "", st.village ? "หมู่บ้าน " + st.village : "", st.lat !== null && st.lng !== null ? (+st.lat).toFixed(5) + ", " + (+st.lng).toFixed(5) : ""].filter(Boolean).join(" | ");
+    box.append(el("div", { class: "al" }, el("span", { class: "dot", style: "background:" + al.color }),
+      el("div", { class: "ab" },
+        el("div", null, el("b", { text: st.name }), el("small", { text: " [" + srcOf(st) + "]" })),
+        el("div", { class: "d", text: "น้ำ " + num(a.v) + " " + UNIT + (al.pct === null ? "" : " | " + al.pct.toFixed(1) + "% ของตลิ่ง") + (al.gap === null ? "" : " | ห่าง" + al.refName + " " + al.gap.toFixed(2) + " ม.") }),
+        el("div", { class: "d why", text: al.why.join(" • ") }),
+        el("div", { class: "d", text: "ตำแหน่ง: " + pos + " | วัดเมื่อ " + fmt(a.t) + (al.stale ? " (ข้อมูลเก่า)" : "") }),
+        st.lat !== null && st.lng !== null ? el("a", { href: "https://www.google.com/maps?q=" + st.lat + "," + st.lng, target: "_blank", rel: "noopener", text: "เปิดใน Google Maps" }) : null),
+      el("button", { class: "go", text: "ดูบนแผนที่", onclick: () => focusStation(st.key) })));
+  });
+  const log = store.get(LOG_KEY, []);
+  box.append(el("div", { class: "ah ah2" }, el("b", { text: "บันทึกการแจ้งเตือน (" + log.length + ")" }), el("span", { class: "acts" },
+    el("button", { text: "ดาวน์โหลด CSV", onclick: exportLog }),
+    el("button", { text: "ล้างบันทึก", onclick: () => { if (confirm("ล้างบันทึกการแจ้งเตือนทั้งหมด?")) { store.set(LOG_KEY, []); drawAlerts(); } } }))));
+  const lg = el("div", { class: "alog" });
+  if (!log.length) lg.append(el("p", { class: "empty", text: "ยังไม่มีบันทึก" }));
+  log.slice(0, 40).forEach(r => lg.append(el("div", { class: "lr" }, el("b", { text: fmt(r.t) }), " " + r.name + " [" + r.src + "] — " + r.why)));
+  box.append(lg, el("p", { class: "empty", text: "บันทึกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น และบันทึกตอนที่มีการเปิดหน้านี้ไว้ ครั้งที่สถานีเริ่มเข้าเงื่อนไข" }));
+}
+function pinTitle(st) { return st.name + (st.latest ? " " + num(st.latest.v) + " " + UNIT : "") + (alertOf(st) ? " ⚠ แจ้งเตือน" : ""); }
 
 function drawMarkers2() {
   markers2.clearLayers();
@@ -430,7 +520,7 @@ function drawMarkers2() {
     if (st.lat === null || st.lng === null) continue;
     const c = classify(st);
     const m = L.marker([st.lat, st.lng], {
-      icon: L.divIcon({ className: "pinwrap", html: '<div class="pin' + (srcOf(st) === "ThaiWater" ? "" : " nw") + '" style="background:' + c.color + ';color:' + inkOn(c.color) + '"><span class="ico"></span></div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+      icon: L.divIcon({ className: "pinwrap", html: '<div class="pin' + (srcOf(st) === "ThaiWater" ? "" : " nw") + (alertOf(st) ? " alert" : "") + '" style="background:' + c.color + ';color:' + inkOn(c.color) + '"><span class="ico"></span></div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
       title: pinTitle(st), keyboard: true
     }).addTo(markers2);
     m.bindPopup(popupNode(st), { offset: [0, -6] });
@@ -477,7 +567,7 @@ function drawMarkers3() {
   for (const st of data.stations) {
     if (st.lat === null || st.lng === null) continue;
     const c = classify(st);
-    const e = el("div", { class: "pin" + (srcOf(st) === "ThaiWater" ? "" : " nw"), style: "background:" + c.color + ";color:" + inkOn(c.color), title: pinTitle(st) });
+    const e = el("div", { class: "pin" + (srcOf(st) === "ThaiWater" ? "" : " nw") + (alertOf(st) ? " alert" : ""), style: "background:" + c.color + ";color:" + inkOn(c.color), title: pinTitle(st) });
     e.innerHTML = '<span class="ico"></span>';
     e.addEventListener("click", () => select(st.key, { from: "map" }));
     const mk = new maplibregl.Marker({ element: e }).setLngLat([st.lng, st.lat])
@@ -686,7 +776,7 @@ async function loadNW() {
       const l = s.latest && isFinite(s.latest.water_level_msl) ? { t: thTime(s.latest.datetime), v: s.latest.water_level_msl } : null;
       if (l && (!hist.length || l.t > hist[hist.length - 1].t)) hist.push(l);
       return { key: "NW" + s.station_id, code: "NW" + s.station_id, name: String(s.name).replace(/\s*อ\.\S+/, ""), amphoe: ((String(s.name).match(/อ\.(\S+)/)) || [])[1] || "",
-        river: s.river, lat: s.latitude == null ? null : +s.latitude, lng: s.longitude == null ? null : +s.longitude, bank: nwBank(s).bank, bankNote: nwBank(s).note,
+        river: s.river, lat: s.latitude == null ? null : +s.latitude, lng: s.longitude == null ? null : +s.longitude, bank: nwBank(s).bank, bankNote: nwBank(s).note, sensorH: s.sensor_height_msl,
         latest: l, history: hist, source: NW_SRC, village: NW_VILLAGE[s.station_id] || s.village || s.village_name || "" };
     }));
     nwAt = Date.now(); return nwCache;
@@ -717,7 +807,7 @@ function render(d) {
   drawLegend();
   pins.clear(); drawMarkers2(); drawMarkers3(); updateSel();
   document.body.classList.toggle("has-sel", !!selKey); drawStats(); drawList();
-  drawGraphPanel(); drawTable();
+  drawGraphPanel(); drawTable(); drawAlerts();
   if (!fitted && d.stations.length) fitView();
 
   const st = d.status; let msg; const nwN = d.stations.filter(x => srcOf(x) !== "ThaiWater").length;
@@ -809,6 +899,7 @@ $("vMap").addEventListener("click", () => setView(false));
 $("vList").addEventListener("click", () => setView(true));
 $("q").addEventListener("input", drawList);
 $("detail").addEventListener("click", e => e.stopPropagation());
+$("alertBtn").addEventListener("click", () => { alertOpen = !alertOpen; drawAlerts(); });
 const menuBtn = $("menuBtn"), menu = $("menu");
 function setMenu(on) { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", String(on)); }
 menuBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!menu.classList.contains("open")); });
