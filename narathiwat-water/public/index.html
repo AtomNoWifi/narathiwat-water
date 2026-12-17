@@ -386,7 +386,7 @@ let markers2 = null, boundary2 = null, map3d = null;
    ต่ำกว่าตลิ่ง (ม.) = ระดับตลิ่ง - ระดับน้ำ
    เกณฑ์ % (capacityBins): <=10 | >10-30 | >30-50 | >50-70 | >70-100 | >100  ->  น้ำเงิน ฟ้า เขียว เหลือง ส้ม แดงเข้ม */
 const UNIT = "ม.รทก.";
-const LEVEL_NAMES = ["น้อยวิกฤต", "น้อย", "ปกติ", "ปกติ", "มาก", "ล้นตลิ่ง"];   // ลำดับ 0 (ต่ำสุด) .. 5 (เกิน 100%)
+const LEVEL_NAMES = ["น้อยวิกฤต", "น้อย", "ปกติ", "ค่อนข้างมาก", "มาก", "ล้นตลิ่ง"];   // ลำดับ 0 (ต่ำสุด) .. 5 (เกิน 100%)
 function legendLabel(L) {
   const range = L === 0 ? "≤ " + BINS[0] + "%" : L === BINS.length ? "> " + BINS[BINS.length - 1] + "%" : BINS[L - 1] + "–" + BINS[L] + "%";
   return LEVEL_NAMES[L] + " (" + range + ")";
