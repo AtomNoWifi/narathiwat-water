@@ -236,7 +236,7 @@
       <a href="index.html" class="on" aria-current="page">ระดับน้ำ</a>
       <a href="flow.html">แจ้งระดับน้ำของลุ่มน้ำสุไหงโกลก</a>
     </div>
-    <div class="who"><div class="wt"><b>นราสู้ภัยน้ำ</b><span>ข้อมูลจาก ThaiWater</span></div><div class="av"><span class="ico" aria-hidden="true"></span></div></div>
+    <div class="who"><div class="wt"><b>นราสู้ภัยน้ำ</b><span>ข้อมูลจาก ThaiWater และ มนร.</span></div><div class="av"><span class="ico" aria-hidden="true"></span></div></div>
   </nav>
   <div class="filters">
     <input id="q" class="chip" type="search" placeholder="ค้นหาชื่อสถานี รหัส แม่น้ำ อำเภอ" aria-label="ค้นหาสถานี">
@@ -288,7 +288,7 @@
 <footer class="foot">
   <div class="wrap fgrid">
     <div><b>นราสู้ภัยน้ำ</b><p>ระบบติดตามระดับน้ำ จังหวัดนราธิวาส</p></div>
-    <div><b>แหล่งข้อมูล</b><p>ข้อมูลระดับน้ำจาก ThaiWater<br>อัปเดตอัตโนมัติทุก 60 นาที</p></div>
+    <div><b>แหล่งข้อมูล</b><p>สถานีวัดน้ำ: ThaiWater (thaiwater.net) อัปเดตอัตโนมัติทุก 60 นาที<br>เซนเซอร์: มหาวิทยาลัยนราธิวาสราชนครินทร์ (มนร.) ระยะทดสอบ ระบบตรวจข้อมูลใหม่ทุก 5 นาที</p></div>
     <div><b>เมนู</b><a href="index.html">ระดับน้ำ</a><a href="flow.html">แจ้งระดับน้ำของลุ่มน้ำสุไหงโกลก</a></div>
     <div><b>ติดต่อ / หมายเหตุ</b><p>(ใส่ข้อมูลติดต่อหรือหมายเหตุของหน่วยงานที่นี่)</p></div>
   </div>
@@ -811,16 +811,11 @@ function render(d) {
   drawGraphPanel(); drawTable(); drawAlerts();
   if (!fitted && d.stations.length) fitView();
 
-  const st = d.status; let msg; const nwN = d.stations.filter(x => srcOf(x) !== "ThaiWater").length;
-  msg = st.lastOk ? "ดึงข้อมูลจาก ThaiWater ล่าสุด " + fmt(st.lastOk) + " น. | ทุก " + st.pollMinutes + " นาที | พบ " + (d.stations.length - nwN) + " สถานีใน" + d.province + (nwN ? " + " + nwN + " สถานี มนร. (ทดสอบ)" : "")
-                  : "ระบบยังไม่เคยดึงข้อมูลจาก ThaiWater สำเร็จ";
+  const st = d.status; let msg;
+  msg = st.lastOk ? "ดึงข้อมูลล่าสุด " + fmt(st.lastOk) + " น." : "ระบบยังไม่เคยดึงข้อมูลสำเร็จ";
   if (st.error) msg += " | ดึงล่าสุดไม่สำเร็จ: " + st.error;
   if (d._nwErr) msg += " | โหลดสถานี มนร. ไม่สำเร็จ: " + d._nwErr;
-  if (st.missing && st.missing.length) msg += " | ไม่พบสถานี: " + st.missing.join(", ");
-  const noBank = d.stations.filter(x => classify(x).idx < 0).length;
-  if (noBank) msg += " | " + noBank + " สถานียังไม่มีระดับตลิ่ง (เพิ่มใน bankTable ของ config.json)";
-  if (!st.hasBoundary) msg += " | ยังไม่มีเส้นกรอบจังหวัด" + (st.boundaryError ? " (" + st.boundaryError + ")" : "");
-  setStatus(msg, !!st.error || !st.lastOk || (st.missing && st.missing.length > 0));
+  setStatus(msg, !!st.error || !st.lastOk || !!d._nwErr);
 }
 
 async function loadBoundary(apiUrl) {
