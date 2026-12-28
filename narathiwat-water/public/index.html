@@ -299,7 +299,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 /* ===== ค่าคงที่ ===== */
-const PALETTE = ["#8b0000", "#f57c00", "#fbc02d", "#2e9e44", "#4fc3f7", "#0d2a8a"];  // แดงเข้ม ส้ม เหลือง เขียว ฟ้า น้ำเงิน
+const PALETTE = ["#c62828", "#f57c00", "#f5b800", "#84cc16", "#16a34a"];  // ล้นตลิ่ง=แดง เตือนภัย=ส้ม เฝ้าระวัง=เหลือง ติดตามสถานการณ์=เขียวอ่อน ปกติ=เขียว
 const NA_COLOR = "#9e9e9e";
 const BOUNDARY_COLOR = "#7a0010";
 const H = 3600000, TZ = 7 * H;                  // แสดงเวลาตามเขตเวลาไทย (UTC+7)
@@ -317,7 +317,7 @@ const NW_BANK = {
   "5": { bank: 105.86, note: "GEM-15 | ความมั่นใจค่อนข้างดี" },            // สุคิริน (คลองสอวอ)
   "6": { bank: 105.5,  note: "ตลิ่งชั่วคราว | น้ำท่วมจริง 29 พ.ย. | ความมั่นใจปานกลาง" }  // มาโมง (คลองคาลอ)
 };
-const ALERT_PCT = 95, ALERT_M = 1;              // แจ้งเตือนเมื่อน้ำเกิน 95% ของตลิ่ง หรือน้ำห่างเซนเซอร์/ตลิ่งไม่เกิน 1 ม.
+const ALERT_LEVEL = 2, ALERT_M = 1;            // แจ้งเตือนเมื่อระดับ "เฝ้าระวัง" ขึ้นไป (ห่างตลิ่งไม่เกิน 1.00 ม.) หรือสถานี มนร. น้ำห่างเซนเซอร์ไม่เกิน 1 ม.
 const LOG_KEY = "nara_alert_log_v1", STATE_KEY = "nara_alert_state_v1";
 const srcOf = s => s.source || "ThaiWater";
 const villageOf = s => (s.village ? "หมู่บ้าน: " + s.village : "");
@@ -376,7 +376,7 @@ function el(tag, props, ...kids) {
 function setStatus(m, err) { const s = $("status"); s.textContent = m; s.className = err ? "err" : ""; }
 
 /* ===== สถานะ ===== */
-let data = null, byKey = {}, selKey = "", mode = "2d", BINS = [10, 30, 50, 70, 100];
+let data = null, byKey = {}, selKey = "", mode = "2d", BINS = [0, 0.5, 1.0, 1.5];   // เกณฑ์ระยะห่างจากตลิ่ง (ม.): ≤0 ล้นตลิ่ง | ≤0.5 เตือนภัย | ≤1.0 เฝ้าระวัง | ≤1.5 ติดตามสถานการณ์ | >1.5 ปกติ
 let sortKey = "pct", sortAsc = false, chart = null, boundaryGeo = null, fitted = false;
 const pins = new Map();                         // key -> {m2, mk3, el3}
 let markers2 = null, boundary2 = null, map3d = null;
@@ -386,9 +386,10 @@ let markers2 = null, boundary2 = null, map3d = null;
    ต่ำกว่าตลิ่ง (ม.) = ระดับตลิ่ง - ระดับน้ำ
    เกณฑ์ % (capacityBins): <=10 | >10-30 | >30-50 | >50-70 | >70-100 | >100  ->  น้ำเงิน ฟ้า เขียว เหลือง ส้ม แดงเข้ม */
 const UNIT = "ม.รทก.";
-const LEVEL_NAMES = ["น้อยวิกฤต", "น้อย", "ปกติ", "ค่อนข้างมาก", "มาก", "ล้นตลิ่ง"];   // ลำดับ 0 (ต่ำสุด) .. 5 (เกิน 100%)
-function legendLabel(L) {
-  const range = L === 0 ? "≤ " + BINS[0] + "%" : L === BINS.length ? "> " + BINS[BINS.length - 1] + "%" : BINS[L - 1] + "–" + BINS[L] + "%";
+const LEVEL_NAMES = ["ปกติ", "ติดตามสถานการณ์", "เฝ้าระวัง", "เตือนภัย", "ล้นตลิ่ง"];   // ลำดับ 0 (ปกติ) .. 4 (ล้นตลิ่ง)
+function legendLabel(L) {   // ข้อความช่วงของแต่ละระดับ (ตามระยะห่างจากตลิ่ง)
+  const m = v => v.toFixed(2), n = BINS.length;
+  const range = L === n ? "น้ำถึง/สูงกว่าตลิ่ง" : L === 0 ? "ห่างตลิ่ง > " + m(BINS[n - 1]) + " ม." : L === n - 1 ? "ห่างตลิ่งไม่เกิน " + m(BINS[1]) + " ม." : "ห่างตลิ่ง " + m(BINS[n - L - 1]) + "–" + m(BINS[n - L]) + " ม.";
   return LEVEL_NAMES[L] + " (" + range + ")";
 }
 const colorOf = L => PALETTE[BINS.length - L];   // ลำดับสูง (ใกล้/เกินตลิ่ง) = สีแรก (แดงเข้ม)
@@ -397,9 +398,8 @@ function inkOn(hex) {   // เลือกสีตัวอักษรให�
   return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111" : "#fff";
 }
 function statusOf(v, bank) {
-  const pct = v / bank * 100;
-  let L = BINS.findIndex(x => pct <= x); if (L < 0) L = BINS.length;
-  return { idx: L, color: colorOf(L), fb: bank - v, pct, label: LEVEL_NAMES[L], range: legendLabel(L) };
+  const pct = v / bank * 100, fb = bank - v, k = BINS.findIndex(x => fb <= x), L = k < 0 ? 0 : BINS.length - k;   // ระดับตามระยะห่างจากตลิ่ง
+  return { idx: L, color: colorOf(L), fb, pct, label: LEVEL_NAMES[L], range: legendLabel(L) };
 }
 function classify(st) {
   const v = st.latest ? st.latest.v : null, b = st.bank;
@@ -412,7 +412,7 @@ function pill(c) {   // ช่องสี่เหลี่ยมแสดง�
 }
 function drawLegend() {
   const lg = $("legend"); lg.replaceChildren();
-  lg.append(el("b", { text: "ระดับน้ำ ÷ ตลิ่ง (%)" }));
+  lg.append(el("b", { text: "ระยะห่างจากตลิ่ง (ม.)" }));
   for (let L = BINS.length; L >= 0; L--) lg.append(el("span", null, el("span", { class: "dot", style: "background:" + colorOf(L) }), legendLabel(L)));
   lg.append(el("span", null, el("span", { class: "dot", style: "background:" + NA_COLOR }), "ไม่มีข้อมูลระดับตลิ่ง"));
   lg.append(el("span", { class: "shp", text: "● ThaiWater   ■ " + NW_SRC }));
@@ -455,16 +455,16 @@ function popupNode(st) {
 function alertOf(st) {
   const a = st.latest; if (!a) return null;
   const c = classify(st), why = [];
-  if (c.pct !== null && c.pct > ALERT_PCT) why.push("น้ำเกิน " + ALERT_PCT + "% ของตลิ่ง (" + c.pct.toFixed(1) + "%)");
+  if (c.idx >= ALERT_LEVEL) why.push(c.label + ": " + (c.fb <= 0 ? "น้ำถึง/สูงกว่าตลิ่ง" : "น้ำต่ำกว่าตลิ่ง " + c.fb.toFixed(2) + " ม."));
   const hasSensor = st.sensorH !== undefined && st.sensorH !== null && isFinite(st.sensorH);
   const ref = hasSensor ? +st.sensorH : (st.bank !== null && st.bank !== undefined && isFinite(st.bank) ? +st.bank : null);
   const refName = hasSensor ? "เซนเซอร์" : "ตลิ่ง", gap = ref === null ? null : ref - a.v;
   if (gap !== null && gap <= ALERT_M) why.push("น้ำห่างจาก" + refName + " " + gap.toFixed(2) + " ม. (ไม่เกิน " + ALERT_M + " ม.)");
-  return why.length ? { why, pct: c.pct, gap, refName, color: c.color, stale: Date.now() - a.t > 3 * H } : null;
+  return why.length ? { why, idx: c.idx, label: c.label, pct: c.pct, gap, refName, color: c.color, stale: Date.now() - a.t > 3 * H } : null;
 }
 const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* เก็บไม่ได้ก็ใช้งานต่อได้ */ } } };
 let alertOpen = false;
-const alertList = () => (data ? data.stations : []).map(st => ({ st, al: alertOf(st) })).filter(x => x.al).sort((x, y) => (y.al.pct || 0) - (x.al.pct || 0));
+const alertList = () => (data ? data.stations : []).map(st => ({ st, al: alertOf(st) })).filter(x => x.al).sort((x, y) => (y.al.idx - x.al.idx) || ((x.al.gap === null ? 99 : x.al.gap) - (y.al.gap === null ? 99 : y.al.gap)));
 function updateAlertLog(list) {   // บันทึกครั้งที่สถานี "เริ่ม" เข้าเงื่อนไข (เก็บในเบราว์เซอร์เครื่องนี้)
   const state = store.get(STATE_KEY, {}), log = store.get(LOG_KEY, []), now = Date.now(), cur = {};
   list.forEach(({ st, al }) => {
@@ -493,14 +493,14 @@ function drawAlerts() {
   btn.setAttribute("aria-expanded", String(alertOpen));
   box.hidden = !alertOpen; if (!alertOpen) return;
   box.replaceChildren();
-  box.append(el("div", { class: "ah" }, el("b", { text: "น้ำเกิน " + ALERT_PCT + "% ของตลิ่ง หรือห่างเซนเซอร์/ตลิ่งไม่เกิน " + ALERT_M + " ม." }), el("button", { class: "x", "aria-label": "ปิด", text: "✕", onclick: () => { alertOpen = false; drawAlerts(); } })));
+  box.append(el("div", { class: "ah" }, el("b", { text: "ระดับเฝ้าระวังขึ้นไป (ห่างตลิ่งไม่เกิน " + BINS[2].toFixed(2) + " ม.) หรือน้ำห่างเซนเซอร์ไม่เกิน " + ALERT_M + " ม." }), el("button", { class: "x", "aria-label": "ปิด", text: "✕", onclick: () => { alertOpen = false; drawAlerts(); } })));
   if (!list.length) box.append(el("p", { class: "empty", text: "ตอนนี้ไม่มีสถานีที่เข้าเงื่อนไข" }));
   list.forEach(({ st, al }) => {
     const a = st.latest, pos = [st.amphoe ? "อ." + st.amphoe : "", st.village ? "หมู่บ้าน " + st.village : "", st.lat !== null && st.lng !== null ? (+st.lat).toFixed(5) + ", " + (+st.lng).toFixed(5) : ""].filter(Boolean).join(" | ");
     box.append(el("div", { class: "al" }, el("span", { class: "dot", style: "background:" + al.color }),
       el("div", { class: "ab" },
         el("div", null, el("b", { text: st.name }), el("small", { text: " [" + srcOf(st) + "]" })),
-        el("div", { class: "d", text: "น้ำ " + num(a.v) + " " + UNIT + (al.pct === null ? "" : " | " + al.pct.toFixed(1) + "% ของตลิ่ง") + (al.gap === null ? "" : " | ห่าง" + al.refName + " " + al.gap.toFixed(2) + " ม.") }),
+        el("div", { class: "d", text: "น้ำ " + num(a.v) + " " + UNIT + " | " + al.label + (al.gap === null ? "" : " | ห่าง" + al.refName + " " + al.gap.toFixed(2) + " ม.") }),
         el("div", { class: "d why", text: al.why.join(" • ") }),
         el("div", { class: "d", text: "ตำแหน่ง: " + pos + " | วัดเมื่อ " + fmt(a.t) + (al.stale ? " (ข้อมูลเก่า)" : "") }),
         st.lat !== null && st.lng !== null ? el("a", { href: "https://www.google.com/maps?q=" + st.lat + "," + st.lng, target: "_blank", rel: "noopener", text: "เปิดใน Google Maps" }) : null),
@@ -660,9 +660,9 @@ function drawRanges(st) {   // ช่วงระดับน้ำ (ม.รท�
   const box = $("rng"); box.replaceChildren();
   if (!st || !(st.bank > 0)) return;
   const ul = el("ul", { class: "sumlist" });
-  for (let L = BINS.length; L >= 0; L--) {
-    const lo = L === 0 ? null : st.bank * BINS[L - 1] / 100, hi = L === BINS.length ? null : st.bank * BINS[L] / 100;
-    const t = L === 0 ? "≤ " + num(hi) : L === BINS.length ? "> " + num(lo) : num(lo) + " – " + num(hi);
+  const bk = st.bank, n = BINS.length;
+  for (let L = n; L >= 0; L--) {
+    const t = L === n ? "≥ " + num(bk) : L === 0 ? "< " + num(bk - BINS[n - 1]) : num(bk - BINS[n - L]) + " – " + num(bk - BINS[n - L - 1]);
     ul.append(el("li", null, el("span", { class: "dot", style: "background:" + colorOf(L) }), legendLabel(L) + " = " + t + " " + UNIT));
   }
   box.append(el("div", { class: "rt", text: "ช่วงระดับน้ำของสถานีนี้" }), ul);
@@ -798,11 +798,9 @@ function render(d) {
   });
   /* ==================================================== */
 
-  if (Array.isArray(d.capacityBins) && d.capacityBins.length === 5) BINS = d.capacityBins;
   if (selKey && !byKey[selKey]) selKey = "";
   // ... ที่เหลือเหมือนเดิม
 
-  if (Array.isArray(d.capacityBins) && d.capacityBins.length === 5) BINS = d.capacityBins;
   if (selKey && !byKey[selKey]) selKey = "";
   const sel = $("station"); sel.replaceChildren(el("option", { value: "", text: "สถานี: ทั้งหมด" }));
   d.stations.forEach(s => sel.append(el("option", { value: s.key, text: s.name + (s.amphoe ? " (อ." + s.amphoe + ")" : "") + " [" + s.code + "]" })));
@@ -863,7 +861,7 @@ function drawStats() {
   $("s2s").textContent = hi ? hi.name + " | " + classify(hi).label : "ยังไม่มีข้อมูล";
   $("s2s").className = "s " + (hi && classify(hi).idx >= BINS.length - 1 ? "up" : "ok");
   $("s3v").replaceChildren(String(warn.length), el("small", { text: "สถานี" }));
-  $("s3s").textContent = warn.length ? "ล้นตลิ่ง " + over + " สถานี (เกิน " + BINS[BINS.length - 2] + "%)" : "ไม่มีสถานีเกิน " + BINS[BINS.length - 2] + "%";
+  $("s3s").textContent = warn.length ? "ล้นตลิ่ง " + over + " | เตือนภัย " + (warn.length - over) + " สถานี" : "ไม่มีสถานีเตือนภัยหรือล้นตลิ่ง";
   $("s3s").className = "s " + (warn.length ? "up" : "ok");
 }
 const isMob = () => matchMedia("(max-width: 700px)").matches;
